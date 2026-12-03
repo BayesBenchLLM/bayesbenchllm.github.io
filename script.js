@@ -330,6 +330,276 @@
     }
   }
 
+  /* ------------------------------------------------------------------------
+   * Shared timeline helpers for the two simulation diagrams.
+   * ------------------------------------------------------------------------ */
+  const clamp01 = (x) => Math.max(0, Math.min(1, x));
+  const span = (u, a, b) => clamp01((u - a) / (b - a));
+  const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const bump = (u, a, b) => Math.sin(Math.PI * span(u, a, b));
+  const mix = (a, b, u) => a + (b - a) * u;
+  const mixArr = (a, b, u) => a.map((v, k) => mix(v, b[k], u));
+  const setOp = (node, v) => node && node.setAttribute('opacity', clamp01(v).toFixed(3));
+  const alongPath = (path, u) => {
+    const len = path.getTotalLength();
+    return path.getPointAtLength(ease(clamp01(u)) * len);
+  };
+  const travel = (dot, path, u) => {
+    if (u <= 0 || u >= 1) { setOp(dot, 0); return; }
+    const pt = alongPath(path, u);
+    dot.setAttribute('cx', pt.x.toFixed(1));
+    dot.setAttribute('cy', pt.y.toFixed(1));
+    setOp(dot, Math.min(1, u * 10, (1 - u) * 10));
+  };
+  const setBars = (nodes, values, base, maxH) => {
+    const top = Math.max(...values);
+    const spread = top - Math.min(...values);
+    nodes.forEach((bar) => {
+      const k = Number(bar.dataset.k);
+      const h = values[k] * maxH;
+      bar.setAttribute('y', (base - h).toFixed(1));
+      bar.setAttribute('height', h.toFixed(1));
+      bar.setAttribute('stroke-width', spread > 0.02 && values[k] > top - 0.005 ? '2' : '1.1');
+    });
+  };
+  const runTimeline = (svg, render, duration) => {
+    if (reducedMotion) render(duration - 1.2);
+    else playWhenVisible(svg, render, duration);
+  };
+
+  /* ------------------------------------------------------------------------
+   * Cold-start recommender: a hidden type is drawn for the new user, who then
+   * rates one movie per turn; the model's type posterior and its prediction
+   * for the held-out movie update after each rating.
+   * ------------------------------------------------------------------------ */
+  const recFig = document.getElementById('rec-fig');
+  if (recFig) {
+    const means = JSON.parse(recFig.dataset.means);
+    const held = JSON.parse(recFig.dataset.held);
+    const trueType = Number(recFig.dataset.true);
+    const sig2 = Number(recFig.dataset.sig2);
+    const ratings = means[trueType];
+    const post = [[0.25, 0.25, 0.25, 0.25]];
+    let logw = [0, 0, 0, 0];
+    ratings.forEach((r, i) => {
+      logw = logw.map((lw, k) => lw - Math.pow(r - means[k][i], 2) / sig2);
+      const m = Math.max(...logw);
+      const w = logw.map((l) => Math.exp(l - m));
+      const total = w.reduce((a, b) => a + b, 0);
+      post.push(w.map((x) => x / total));
+    });
+    const pred = post.map((p) => p.reduce((acc, pk, k) => acc + pk * held[k], 0));
+
+    const cards = Array.from(recFig.querySelectorAll('.rec-card'));
+    const bands = Array.from(recFig.querySelectorAll('.rec-band'));
+    const bars = Array.from(recFig.querySelectorAll('.rec-bar'));
+    const q = (sel) => recFig.querySelector(sel);
+    const drawPath = q('#rec-draw-path');
+    const typeDot = q('#rec-pulse-type');
+    const dot = q('#rec-pulse');
+    const badge = q('#rec-badge');
+    const userHl = q('#rec-user-hl');
+    const modelHl = q('#rec-model-hl');
+    const screen = q('#rec-screen');
+    const starBand = q('#rec-band-star');
+    const clipRect = q('#rec-pred-clip-rect');
+    const predText = q('#rec-pred-value');
+
+    const INTRO = 1.8;
+    const TURN = 3.4;
+    const N = ratings.length;
+    const HOLD = 2.8;
+    const RESET = 0.8;
+    const DURATION = INTRO + N * TURN + HOLD + RESET;
+    const STAR_W = 88;
+
+    const render = (T) => {
+      const reset = ease(span(T, DURATION - RESET, DURATION));
+      const keep = 1 - reset;
+
+      travel(typeDot, drawPath, span(T, 0.25, 1.45));
+      setOp(badge, span(T, 1.35, 1.65) * keep);
+
+      let p = post[0];
+      let yhat = pred[0];
+      let userGlow = 0;
+      let modelGlow = 0;
+      let starGlow = 0;
+      setOp(dot, 0);
+
+      cards.forEach((card, i) => {
+        const u = T - (INTRO + i * TURN);
+        const a = ease(span(u, 0, 0.45));
+        card.setAttribute('transform', `translate(${(Number(card.dataset.cx) - 38 + (1 - a) * 22).toFixed(1)} 246)`);
+        setOp(card, span(u, 0, 0.45) * keep);
+        setOp(card.querySelector('.rec-card-hl'), span(u, 0, 0.3) * (1 - span(u, TURN - 0.5, TURN)));
+        card.querySelectorAll('.rec-star').forEach((st) => {
+          const j = Number(st.dataset.j);
+          setOp(st, j < ratings[i] ? span(u, 0.6 + 0.13 * j, 0.7 + 0.13 * j) : 0);
+        });
+        setOp(bands[i], 0.95 * span(u, 0, 0.3) * (1 - span(u, 2.1, 2.5)));
+        userGlow = Math.max(userGlow, bump(u, 0.45, 1.35));
+
+        const du = span(u, 1.35, 1.95);
+        if (du > 0 && du < 1) {
+          const x0 = Number(card.dataset.cx);
+          dot.setAttribute('cx', mix(x0, 536, ease(du)).toFixed(1));
+          dot.setAttribute('cy', '300');
+          setOp(dot, Math.min(1, du * 10, (1 - du) * 10));
+        }
+        modelGlow = Math.max(modelGlow, bump(u, 1.85, 2.6));
+        starGlow = Math.max(starGlow, bump(u, 2.0, 3.0));
+        const e = ease(span(u, 2.0, 2.6));
+        if (u >= 2.0) {
+          p = mixArr(post[i], post[i + 1], e);
+          yhat = mix(pred[i], pred[i + 1], e);
+        }
+      });
+
+      p = mixArr(p, post[0], reset);
+      yhat = mix(yhat, pred[0], reset);
+      setBars(bars, p, 350, 96);
+      clipRect.setAttribute('width', (yhat / 5 * STAR_W).toFixed(1));
+      predText.textContent = yhat.toFixed(1);
+      setOp(userHl, userGlow);
+      setOp(modelHl, modelGlow);
+      setOp(screen, 0.55 * modelGlow);
+      setOp(starBand, 0.95 * starGlow);
+    };
+
+    runTimeline(recFig, render, DURATION);
+  }
+
+  /* ------------------------------------------------------------------------
+   * User simulator: the source case is decomposed into storyboard segments,
+   * the simulator is assigned a style, and each turn carries one clean
+   * segment plus private steering into a styled message. The steering tag is
+   * stripped before the evaluated model replies; then its beliefs are polled.
+   * ------------------------------------------------------------------------ */
+  const simFig = document.getElementById('sim-fig');
+  if (simFig) {
+    const stylePost = JSON.parse(simFig.dataset.style);
+    const labelPost = JSON.parse(simFig.dataset.label);
+    const q = (sel) => simFig.querySelector(sel);
+    const segs = Array.from(simFig.querySelectorAll('.sim-seg'));
+    const bubbles = Array.from(simFig.querySelectorAll('.sim-bubble'));
+    const styleBars = Array.from(simFig.querySelectorAll('.sim-bar-style'));
+    const labelBars = Array.from(simFig.querySelectorAll('.sim-bar-label'));
+    const stylePath = q('#sim-style-path');
+    const busPath = q('#sim-bus-path');
+    const styleDot = q('#sim-pulse-style');
+    const token = q('#sim-token');
+    const dot = q('#sim-pulse');
+    const cardHl = q('#sim-card-hl');
+    const chipsHl = q('#sim-chips-hl');
+    const badge = q('#sim-badge');
+    const userHl = q('#sim-user-hl');
+    const modelHl = q('#sim-model-hl');
+    const screen = q('#sim-screen');
+    const zhat = q('#sim-zhat');
+    const yhatLabel = Array.from(simFig.querySelectorAll('g.svg-tex')).find((g) => (g.dataset.math || '').startsWith('predicted label'));
+    const DOC_X = 580;
+
+    const DECOMP = 2.0;
+    const ASSIGN = 1.6;
+    const TURN = 3.7;
+    const N = 3;
+    const HOLD = 2.8;
+    const RESET = 0.8;
+    const START = DECOMP + ASSIGN;
+    const DURATION = START + N * TURN + HOLD + RESET;
+
+    const render = (T) => {
+      const reset = ease(span(T, DURATION - RESET, DURATION));
+      const keep = 1 - reset;
+
+      segs.forEach((seg, i) => {
+        const a = span(T, 0.3 + 0.24 * i, 0.75 + 0.24 * i);
+        const dx = (DOC_X - Number(seg.dataset.cx)) * (1 - ease(a));
+        seg.setAttribute('transform', `translate(${dx.toFixed(1)} 0)`);
+        setOp(seg, a * keep);
+        const hl = seg.querySelector('.sim-seg-hl');
+        if (hl) {
+          const u = T - (START + i * TURN);
+          setOp(hl, i < N ? span(u, 0, 0.25) * (1 - span(u, 1.1, 1.5)) : 0);
+        }
+      });
+
+      setOp(cardHl, span(T, DECOMP, DECOMP + 0.3) * keep);
+      travel(styleDot, stylePath, span(T, DECOMP + 0.3, DECOMP + 1.3));
+      setOp(badge, span(T, DECOMP + 1.2, DECOMP + 1.5) * keep);
+
+      let sp = stylePost[0];
+      let lp = labelPost[0];
+      let chipGlow = 0;
+      let userGlow = 0;
+      let modelGlow = 0;
+      let tokenShown = false;
+      setOp(dot, 0);
+
+      for (let k = 0; k < N; k++) {
+        const u = T - (START + k * TURN);
+        const tu = span(u, 0.15, 1.05);
+        if (tu > 0 && tu < 1) {
+          const pt = alongPath(busPath, tu);
+          token.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+          setOp(token, Math.min(1, tu * 10, (1 - tu) * 10));
+          tokenShown = true;
+        }
+        const su = span(u, 0.35, 1.05);
+        if (su > 0 && su < 1) travel(styleDot, stylePath, su);
+        chipGlow = Math.max(chipGlow, bump(u, 0.2, 1.0));
+        userGlow = Math.max(userGlow, bump(u, 0.95, 1.75));
+        modelGlow = Math.max(modelGlow, bump(u, 2.0, 2.9));
+
+        const du = span(u, 2.45, 2.85);
+        if (du > 0 && du < 1) {
+          dot.setAttribute('cx', mix(604, 664, ease(du)).toFixed(1));
+          dot.setAttribute('cy', '300');
+          setOp(dot, Math.min(1, du * 10, (1 - du) * 10));
+        }
+        if (u >= 2.75) {
+          const e = ease(span(u, 2.75, 3.3));
+          sp = mixArr(stylePost[k], stylePost[k + 1], e);
+          lp = mixArr(labelPost[k], labelPost[k + 1], e);
+        }
+      }
+      if (!tokenShown) setOp(token, 0);
+
+      bubbles.forEach((b) => {
+        const k = Number(b.dataset.turn);
+        const u = T - (START + k * TURN);
+        if (b.dataset.side === 'user') {
+          const a = span(u, 1.05, 1.45);
+          b.setAttribute('transform', `translate(${((1 - ease(a)) * -14).toFixed(1)} 0)`);
+          setOp(b, a * keep);
+          const steer = b.querySelector('.sim-steer');
+          const strip = span(u, 1.7, 2.1);
+          steer.setAttribute('transform', `translate(${(8 * ease(strip)).toFixed(1)} ${(-5 * ease(strip)).toFixed(1)})`);
+          setOp(steer, span(u, 1.05, 1.3) * (1 - strip));
+        } else {
+          const a = span(u, 2.05, 2.45);
+          b.setAttribute('transform', `translate(${((1 - ease(a)) * 14).toFixed(1)} 0)`);
+          setOp(b, a * keep);
+        }
+      });
+
+      sp = mixArr(sp, stylePost[0], reset);
+      lp = mixArr(lp, labelPost[0], reset);
+      setBars(styleBars, sp, 350, 96);
+      setBars(labelBars, lp, 350, 96);
+      const polled = span(T - START, 2.75, 3.1) * keep;
+      setOp(zhat, polled);
+      setOp(yhatLabel, polled);
+      setOp(chipsHl, chipGlow);
+      setOp(userHl, userGlow);
+      setOp(modelHl, modelGlow);
+      setOp(screen, 0.55 * modelGlow);
+    };
+
+    runTimeline(simFig, render, DURATION);
+  }
+
   /* If MathJax already completed startup before script.js ran, render SVG math now */
   if (window.MathJax?.startup?.promise) {
     window.MathJax.startup.promise.then(renderAllSvgMath);

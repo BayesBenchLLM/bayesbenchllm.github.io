@@ -161,6 +161,7 @@ figcaption { font-size: 14px; line-height: 1.6; color: var(--muted); margin-top:
   .paper-figure { width: calc(100% + 120px); margin-left: -60px; }
   .paper-figure.concept-figure,
   .paper-figure.table-figure { width: 100%; margin-left: 0; }
+  .paper-figure.concept-figure.wide-figure { width: calc(100% + 120px); margin-left: -60px; }
   .paper-figure figcaption { max-width: 836px; margin-left: auto; margin-right: auto; }
 }
 
@@ -393,6 +394,7 @@ footer a { color: var(--muted); text-decoration: none; }
     background-attachment: local, local, scroll, scroll;
   }
   .concept-svg { min-width: 640px; }
+  .concept-svg.wide-svg { min-width: 860px; }
 }
 
 @media (max-width: 520px) {
