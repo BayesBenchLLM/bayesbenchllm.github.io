@@ -397,6 +397,22 @@ footer a { color: var(--muted); text-decoration: none; }
   .concept-svg.wide-svg { min-width: 860px; }
 }
 
+/* Diagrams with a phone layout swap to it on narrow screens instead of scrolling sideways. */
+.fig-mobile { display: none; }
+@media (max-width: 900px) {
+  .wide-swap .fig-desktop { display: none; }
+  .wide-swap .concept-svg.fig-mobile { display: block; min-width: 0; max-width: 440px; margin: 0 auto; }
+}
+@media (max-width: 680px) {
+  .has-mobile .fig-desktop { display: none; }
+  .has-mobile .concept-svg.fig-mobile { display: block; min-width: 0; max-width: 440px; margin: 0 auto; }
+  .svg-scroll-wrap.has-mobile::after { content: none; }
+  .svg-scroll-wrap.has-mobile .svg-scroll { border: 0; padding: 0; background: none; overflow: visible; }
+  html[data-theme="dark"] .svg-scroll-wrap.has-mobile .svg-scroll { background: #f6f7f8; border-radius: 8px; padding: 12px 8px 8px; }
+  .theme-toggle { position: absolute; }
+  .paper-figure .figure-link img { max-width: 460px; margin: 0 auto; }
+}
+
 @media (max-width: 520px) {
   body { font-size: 16px; line-height: 1.7; }
   main { padding: 56px 21px 24px; }

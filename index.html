@@ -34,7 +34,7 @@
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <title>BayesBench: Evaluating LLM Belief Trajectories Under Multi-Turn Evidence Accumulation</title>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script>
     window.MathJax = {
       tex: {
@@ -68,7 +68,7 @@
       }
     };
   </script>
-  <script src="script.js?v=3" defer></script>
+  <script src="script.js?v=4" defer></script>
   <script id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js" defer></script>
 </head>
 <body>
@@ -104,10 +104,10 @@
         </ul>
 
         <figure class="paper-figure concept-figure" aria-labelledby="bookbag-caption">
-          <div class="svg-scroll-wrap">
+          <div class="svg-scroll-wrap has-mobile">
           <div class="svg-scroll">
-            <svg id="bookbag-fig" class="concept-svg" viewBox="0 0 860 226" role="img" aria-labelledby="bookbag-caption">
-              <!-- Bag A -->
+<!-- fig:bookbag -->
+            <svg class="concept-svg bookbag-anim fig-desktop" viewBox="0 0 860 226" role="img" aria-labelledby="bookbag-caption" data-x0="370" data-dx="45" data-ybase="182" data-yh="100">
               <path class="c-node-soft" d="M71 62 L79 44 L111 44 L119 62 Z"/>
               <rect x="37" y="60" width="116" height="122" rx="22" class="c-node-soft"/>
               <line x1="76" y1="52" x2="114" y2="52" stroke="#868e96" stroke-width="2.4" stroke-linecap="round"/>
@@ -123,7 +123,6 @@
               <circle cx="73" cy="147" r="8" class="c-chip-red"/>
               <circle cx="95" cy="147" r="8" class="c-chip-red"/>
               <circle cx="117" cy="147" r="8" class="c-chip-blue"/>
-              <!-- Bag B -->
               <path class="c-node-soft" d="M221 62 L229 44 L261 44 L269 62 Z"/>
               <rect x="187" y="60" width="116" height="122" rx="22" class="c-node-soft"/>
               <line x1="226" y1="52" x2="264" y2="52" stroke="#868e96" stroke-width="2.4" stroke-linecap="round"/>
@@ -140,7 +139,6 @@
               <circle cx="245" cy="147" r="8" class="c-chip-blue"/>
               <circle cx="267" cy="147" r="8" class="c-chip-red"/>
               <line x1="322" y1="14" x2="322" y2="210" class="c-divider"/>
-              <!-- Draw row -->
               <g class="svg-tex" data-math="$x_t$" data-x="370" data-y="40" data-size="13.5" data-color="#242a30"></g>
               <line x1="415" y1="52" x2="415" y2="182" class="c-grid"/>
               <line x1="460" y1="52" x2="460" y2="182" class="c-grid"/>
@@ -172,7 +170,6 @@
               <circle cx="730" cy="40" r="8" class="c-chip-red bb-chip"/>
               <circle cx="775" cy="40" r="8" class="c-chip-blue bb-chip"/>
               <circle cx="820" cy="40" r="8" class="c-chip-red bb-chip"/>
-              <!-- Posterior plot -->
               <line x1="350" y1="132" x2="834" y2="132" class="c-grid"/>
               <line x1="350" y1="82" x2="834" y2="82" class="c-grid"/>
               <path class="c-axis" d="M350 76 V182 H834"/>
@@ -184,7 +181,7 @@
               <text x="820" y="198" text-anchor="middle" class="svg-tick">10</text>
               <g class="svg-tex" data-math="draw $t$" data-x="595" data-y="216" data-size="12" data-color="#626b74"></g>
               <g class="svg-tex" data-math="$p(\text{bag A} \mid x_{1:t})$" data-x="356" data-y="66" data-size="12.5" data-align="left" data-color="#242a30"></g>
-              <path id="bb-curve" class="c-curve" d="M370 132.0 L415 112.0 L460 97.5 L505 112.0 L550 97.5 L595 89.3 L640 85.3 L685 89.3 L730 85.3 L775 89.3 L820 85.3"/>
+              <path class="c-curve bb-curve" d="M370 132.0 L415 112.0 L460 97.5 L505 112.0 L550 97.5 L595 89.3 L640 85.3 L685 89.3 L730 85.3 L775 89.3 L820 85.3"/>
               <circle cx="370" cy="132.0" r="3.2" class="c-dot bb-dot"/>
               <circle cx="415" cy="112.0" r="3.2" class="c-dot bb-dot"/>
               <circle cx="460" cy="97.5" r="3.2" class="c-dot bb-dot"/>
@@ -196,8 +193,97 @@
               <circle cx="730" cy="85.3" r="3.2" class="c-dot bb-dot"/>
               <circle cx="775" cy="89.3" r="3.2" class="c-dot bb-dot"/>
               <circle cx="820" cy="85.3" r="3.2" class="c-dot bb-dot"/>
-              <text id="bb-value" x="820" y="74.3" text-anchor="middle" class="svg-readout">0.97</text>
+              <text class="svg-readout bb-value" x="820" y="74.3" text-anchor="middle">0.97</text>
             </svg>
+            <svg class="concept-svg bookbag-anim fig-mobile" viewBox="0 0 360 392" role="img" aria-labelledby="bookbag-caption" data-x0="48" data-dx="29" data-ybase="350" data-yh="80">
+              <path class="c-node-soft" d="M68 62 L76 44 L108 44 L116 62 Z"/>
+              <rect x="34" y="60" width="116" height="122" rx="22" class="c-node-soft"/>
+              <line x1="73" y1="52" x2="111" y2="52" stroke="#868e96" stroke-width="2.4" stroke-linecap="round"/>
+              <text x="92" y="26" text-anchor="middle" class="svg-col-title">Bag A</text>
+              <text x="92" y="206" text-anchor="middle" class="svg-col-sub">70% red</text>
+              <circle cx="59" cy="95" r="8" class="c-chip-red"/>
+              <circle cx="81" cy="95" r="8" class="c-chip-red"/>
+              <circle cx="103" cy="95" r="8" class="c-chip-blue"/>
+              <circle cx="125" cy="95" r="8" class="c-chip-red"/>
+              <circle cx="70" cy="121" r="8" class="c-chip-red"/>
+              <circle cx="92" cy="121" r="8" class="c-chip-blue"/>
+              <circle cx="114" cy="121" r="8" class="c-chip-red"/>
+              <circle cx="70" cy="147" r="8" class="c-chip-red"/>
+              <circle cx="92" cy="147" r="8" class="c-chip-red"/>
+              <circle cx="114" cy="147" r="8" class="c-chip-blue"/>
+              <path class="c-node-soft" d="M244 62 L252 44 L284 44 L292 62 Z"/>
+              <rect x="210" y="60" width="116" height="122" rx="22" class="c-node-soft"/>
+              <line x1="249" y1="52" x2="287" y2="52" stroke="#868e96" stroke-width="2.4" stroke-linecap="round"/>
+              <text x="268" y="26" text-anchor="middle" class="svg-col-title">Bag B</text>
+              <text x="268" y="206" text-anchor="middle" class="svg-col-sub">30% red</text>
+              <circle cx="235" cy="95" r="8" class="c-chip-blue"/>
+              <circle cx="257" cy="95" r="8" class="c-chip-blue"/>
+              <circle cx="279" cy="95" r="8" class="c-chip-red"/>
+              <circle cx="301" cy="95" r="8" class="c-chip-blue"/>
+              <circle cx="246" cy="121" r="8" class="c-chip-blue"/>
+              <circle cx="268" cy="121" r="8" class="c-chip-red"/>
+              <circle cx="290" cy="121" r="8" class="c-chip-blue"/>
+              <circle cx="246" cy="147" r="8" class="c-chip-blue"/>
+              <circle cx="268" cy="147" r="8" class="c-chip-blue"/>
+              <circle cx="290" cy="147" r="8" class="c-chip-red"/>
+              <line x1="12" y1="218" x2="348" y2="218" class="c-divider"/>
+              <g class="svg-tex" data-math="$x_t$" data-x="48" data-y="236" data-size="13.5" data-color="#242a30"></g>
+              <line x1="77" y1="248" x2="77" y2="350" class="c-grid"/>
+              <line x1="106" y1="248" x2="106" y2="350" class="c-grid"/>
+              <line x1="135" y1="248" x2="135" y2="350" class="c-grid"/>
+              <line x1="164" y1="248" x2="164" y2="350" class="c-grid"/>
+              <line x1="193" y1="248" x2="193" y2="350" class="c-grid"/>
+              <line x1="222" y1="248" x2="222" y2="350" class="c-grid"/>
+              <line x1="251" y1="248" x2="251" y2="350" class="c-grid"/>
+              <line x1="280" y1="248" x2="280" y2="350" class="c-grid"/>
+              <line x1="309" y1="248" x2="309" y2="350" class="c-grid"/>
+              <line x1="338" y1="248" x2="338" y2="350" class="c-grid"/>
+              <circle cx="77" cy="236" r="8" class="c-slot"/>
+              <circle cx="106" cy="236" r="8" class="c-slot"/>
+              <circle cx="135" cy="236" r="8" class="c-slot"/>
+              <circle cx="164" cy="236" r="8" class="c-slot"/>
+              <circle cx="193" cy="236" r="8" class="c-slot"/>
+              <circle cx="222" cy="236" r="8" class="c-slot"/>
+              <circle cx="251" cy="236" r="8" class="c-slot"/>
+              <circle cx="280" cy="236" r="8" class="c-slot"/>
+              <circle cx="309" cy="236" r="8" class="c-slot"/>
+              <circle cx="338" cy="236" r="8" class="c-slot"/>
+              <circle cx="77" cy="236" r="8" class="c-chip-red bb-chip"/>
+              <circle cx="106" cy="236" r="8" class="c-chip-red bb-chip"/>
+              <circle cx="135" cy="236" r="8" class="c-chip-blue bb-chip"/>
+              <circle cx="164" cy="236" r="8" class="c-chip-red bb-chip"/>
+              <circle cx="193" cy="236" r="8" class="c-chip-red bb-chip"/>
+              <circle cx="222" cy="236" r="8" class="c-chip-red bb-chip"/>
+              <circle cx="251" cy="236" r="8" class="c-chip-blue bb-chip"/>
+              <circle cx="280" cy="236" r="8" class="c-chip-red bb-chip"/>
+              <circle cx="309" cy="236" r="8" class="c-chip-blue bb-chip"/>
+              <circle cx="338" cy="236" r="8" class="c-chip-red bb-chip"/>
+              <line x1="32" y1="310" x2="346" y2="310" class="c-grid"/>
+              <line x1="32" y1="270" x2="346" y2="270" class="c-grid"/>
+              <path class="c-axis" d="M32 264 V350 H346"/>
+              <text x="26" y="274" text-anchor="end" class="svg-tick">1</text>
+              <text x="26" y="314" text-anchor="end" class="svg-tick">0.5</text>
+              <text x="26" y="354" text-anchor="end" class="svg-tick">0</text>
+              <text x="48" y="366" text-anchor="middle" class="svg-tick">0</text>
+              <text x="193" y="366" text-anchor="middle" class="svg-tick">5</text>
+              <text x="338" y="366" text-anchor="middle" class="svg-tick">10</text>
+              <g class="svg-tex" data-math="draw $t$" data-x="193" data-y="384" data-size="12" data-color="#626b74"></g>
+              <g class="svg-tex" data-math="$p(\text{bag A} \mid x_{1:t})$" data-x="36" data-y="258" data-size="12.5" data-align="left" data-color="#242a30"></g>
+              <path class="c-curve bb-curve" d="M48 310.0 L77 294.0 L106 282.4 L135 294.0 L164 282.4 L193 275.8 L222 272.6 L251 275.8 L280 272.6 L309 275.8 L338 272.6"/>
+              <circle cx="48" cy="310.0" r="3.2" class="c-dot bb-dot"/>
+              <circle cx="77" cy="294.0" r="3.2" class="c-dot bb-dot"/>
+              <circle cx="106" cy="282.4" r="3.2" class="c-dot bb-dot"/>
+              <circle cx="135" cy="294.0" r="3.2" class="c-dot bb-dot"/>
+              <circle cx="164" cy="282.4" r="3.2" class="c-dot bb-dot"/>
+              <circle cx="193" cy="275.8" r="3.2" class="c-dot bb-dot"/>
+              <circle cx="222" cy="272.6" r="3.2" class="c-dot bb-dot"/>
+              <circle cx="251" cy="275.8" r="3.2" class="c-dot bb-dot"/>
+              <circle cx="280" cy="272.6" r="3.2" class="c-dot bb-dot"/>
+              <circle cx="309" cy="275.8" r="3.2" class="c-dot bb-dot"/>
+              <circle cx="338" cy="272.6" r="3.2" class="c-dot bb-dot"/>
+              <text class="svg-readout bb-value" x="338" y="261.6" text-anchor="middle">0.97</text>
+            </svg>
+<!-- /fig:bookbag -->
           </div>
           </div>
           <figcaption id="bookbag-caption"><span class="figure-number">The bookbag-and-poker-chip task</span> (<a href="https://doi.org/10.1037/h0023653">Phillips &amp; Edwards, 1966</a>). Chips are drawn one at a time from one of two bags with known color mixes, here 70% red in bag A and 30% red in bag B. After each draw, the subject reports the probability that the chips come from bag A. The curve shows the Bayesian answer for the draws above, starting from even odds: each red chip multiplies the odds on bag A by 7/3, and each blue chip divides them by 7/3. BayesBench asks LLMs for the same kind of running estimate.</figcaption>
@@ -218,17 +304,16 @@
         </ul>
 
         <figure class="paper-figure concept-figure" aria-labelledby="plate-caption">
-          <div class="svg-scroll-wrap">
+          <div class="svg-scroll-wrap has-mobile">
           <div class="svg-scroll">
-            <svg class="concept-svg" viewBox="0 0 900 262" role="img" aria-labelledby="plate-caption">
+<!-- fig:plate -->
+            <svg class="concept-svg fig-desktop" viewBox="0 0 900 262" role="img" aria-labelledby="plate-caption">
               <defs>
-                <marker id="pl-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
-                  <path d="M0,1.8 L9,5 L0,8.2 z" fill="#495057"/>
-                </marker>
+              <marker id="pld-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#495057"/></marker>
               </defs>
               <line x1="300" y1="18" x2="300" y2="214" class="c-divider"/>
               <line x1="590" y1="18" x2="590" y2="214" class="c-divider"/>
-              <!-- (1) Bayesian estimation -->
+              <!-- Bayesian estimation -->
               <circle cx="95" cy="105" r="4" fill="#242a30"/>
               <g class="svg-tex" data-math="$\eta$" data-x="83" data-y="105" data-size="14" data-align="right" data-color="#242a30"></g>
               <circle cx="155" cy="105" r="22" class="c-node"/>
@@ -237,11 +322,11 @@
               <g class="svg-tex" data-math="$T$" data-x="267" data-y="128" data-size="11" data-align="right" data-color="#626b74"></g>
               <circle cx="240" cy="105" r="22" class="c-node-obs"/>
               <g class="svg-tex" data-math="$X_t$" data-x="240" data-y="105" data-size="15" data-color="#242a30"></g>
-              <line x1="100.0" y1="105.0" x2="131.0" y2="105.0" class="c-line" marker-end="url(#pl-ah)"/>
-              <line x1="177.0" y1="105.0" x2="216.0" y2="105.0" class="c-line" marker-end="url(#pl-ah)"/>
+              <line x1="100.0" y1="105.0" x2="131.0" y2="105.0" class="c-line" marker-end="url(#pld-ah)"/>
+              <line x1="177.0" y1="105.0" x2="216.0" y2="105.0" class="c-line" marker-end="url(#pld-ah)"/>
               <text x="160" y="236" text-anchor="middle" class="svg-col-title">Bayesian estimation</text>
               <text x="160" y="254" text-anchor="middle" class="svg-col-sub">Coin flip</text>
-              <!-- (2) Bayesian prediction -->
+              <!-- Bayesian prediction -->
               <circle cx="385" cy="105" r="4" fill="#242a30"/>
               <g class="svg-tex" data-math="$\eta$" data-x="373" data-y="105" data-size="14" data-align="right" data-color="#242a30"></g>
               <circle cx="440" cy="105" r="22" class="c-node"/>
@@ -252,12 +337,12 @@
               <g class="svg-tex" data-math="$X_t$" data-x="525" data-y="105" data-size="15" data-color="#242a30"></g>
               <circle cx="440" cy="177" r="22" class="c-node"/>
               <g class="svg-tex" data-math="$Y$" data-x="440" data-y="177" data-size="15" data-color="#242a30"></g>
-              <line x1="390.0" y1="105.0" x2="416.0" y2="105.0" class="c-line" marker-end="url(#pl-ah)"/>
-              <line x1="462.0" y1="105.0" x2="501.0" y2="105.0" class="c-line" marker-end="url(#pl-ah)"/>
-              <line x1="440.0" y1="127.0" x2="440.0" y2="153.0" class="c-line" marker-end="url(#pl-ah)"/>
+              <line x1="390.0" y1="105.0" x2="416.0" y2="105.0" class="c-line" marker-end="url(#pld-ah)"/>
+              <line x1="462.0" y1="105.0" x2="501.0" y2="105.0" class="c-line" marker-end="url(#pld-ah)"/>
+              <line x1="440.0" y1="127.0" x2="440.0" y2="153.0" class="c-line" marker-end="url(#pld-ah)"/>
               <text x="445" y="236" text-anchor="middle" class="svg-col-title">Bayesian prediction</text>
               <text x="445" y="254" text-anchor="middle" class="svg-col-sub">Recommender system</text>
-              <!-- (3) Latent-framed prediction -->
+              <!-- Latent-framed prediction -->
               <circle cx="680" cy="111" r="4" fill="#242a30"/>
               <g class="svg-tex" data-math="$\eta$" data-x="668" data-y="111" data-size="14" data-align="right" data-color="#242a30"></g>
               <circle cx="650" cy="62" r="22" class="c-node"/>
@@ -272,15 +357,75 @@
               <g class="svg-tex" data-math="$\tilde{X}_t$" data-x="825" data-y="62" data-size="15" data-color="#242a30"></g>
               <circle cx="825" cy="160" r="22" class="c-node-obs"/>
               <g class="svg-tex" data-math="$X_t$" data-x="825" data-y="160" data-size="15" data-color="#242a30"></g>
-              <line x1="683.7" y1="107.7" x2="717.1" y2="78.0" class="c-line" marker-end="url(#pl-ah)"/>
-              <line x1="683.7" y1="114.3" x2="717.1" y2="144.0" class="c-line" marker-end="url(#pl-ah)"/>
-              <line x1="713.0" y1="62.0" x2="674.0" y2="62.0" class="c-line" marker-end="url(#pl-ah)"/>
-              <line x1="757.0" y1="62.0" x2="801.0" y2="62.0" class="c-line" marker-end="url(#pl-ah)"/>
-              <line x1="757.0" y1="160.0" x2="801.0" y2="160.0" class="c-line" marker-end="url(#pl-ah)"/>
-              <line x1="825.0" y1="84.0" x2="825.0" y2="136.0" class="c-line" marker-end="url(#pl-ah)"/>
+              <line x1="683.7" y1="107.7" x2="717.1" y2="78.0" class="c-line" marker-end="url(#pld-ah)"/>
+              <line x1="683.7" y1="114.3" x2="717.1" y2="144.0" class="c-line" marker-end="url(#pld-ah)"/>
+              <line x1="713.0" y1="62.0" x2="674.0" y2="62.0" class="c-line" marker-end="url(#pld-ah)"/>
+              <line x1="757.0" y1="62.0" x2="801.0" y2="62.0" class="c-line" marker-end="url(#pld-ah)"/>
+              <line x1="757.0" y1="160.0" x2="801.0" y2="160.0" class="c-line" marker-end="url(#pld-ah)"/>
+              <line x1="825.0" y1="84.0" x2="825.0" y2="136.0" class="c-line" marker-end="url(#pld-ah)"/>
               <text x="740" y="236" text-anchor="middle" class="svg-col-title">Latent-framed prediction</text>
               <text x="740" y="254" text-anchor="middle" class="svg-col-sub">Social judgment, medical triage</text>
             </svg>
+            <svg class="concept-svg fig-mobile" viewBox="0 0 360 498" role="img" aria-labelledby="plate-caption">
+              <defs>
+              <marker id="plm-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#495057"/></marker>
+              </defs>
+              <line x1="20" y1="130" x2="340" y2="130" class="c-divider"/>
+              <line x1="20" y1="316" x2="340" y2="316" class="c-divider"/>
+              <!-- Bayesian estimation -->
+              <circle cx="110" cy="84" r="4" fill="#242a30"/>
+              <g class="svg-tex" data-math="$\eta$" data-x="98" data-y="84" data-size="14" data-align="right" data-color="#242a30"></g>
+              <circle cx="170" cy="84" r="22" class="c-node"/>
+              <g class="svg-tex" data-math="$\Theta$" data-x="170" data-y="84" data-size="15" data-color="#242a30"></g>
+              <rect x="223" y="52" width="64" height="64" rx="6" class="c-plate"/>
+              <g class="svg-tex" data-math="$T$" data-x="282" data-y="107" data-size="11" data-align="right" data-color="#626b74"></g>
+              <circle cx="255" cy="84" r="22" class="c-node-obs"/>
+              <g class="svg-tex" data-math="$X_t$" data-x="255" data-y="84" data-size="15" data-color="#242a30"></g>
+              <line x1="115.0" y1="84.0" x2="146.0" y2="84.0" class="c-line" marker-end="url(#plm-ah)"/>
+              <line x1="192.0" y1="84.0" x2="231.0" y2="84.0" class="c-line" marker-end="url(#plm-ah)"/>
+              <text x="180" y="20" text-anchor="middle" class="svg-col-title">Bayesian estimation</text>
+              <text x="180" y="38" text-anchor="middle" class="svg-col-sub">Coin flip</text>
+              <!-- Bayesian prediction -->
+              <circle cx="105" cy="210" r="4" fill="#242a30"/>
+              <g class="svg-tex" data-math="$\eta$" data-x="93" data-y="210" data-size="14" data-align="right" data-color="#242a30"></g>
+              <circle cx="160" cy="210" r="22" class="c-node"/>
+              <g class="svg-tex" data-math="$Z$" data-x="160" data-y="210" data-size="15" data-color="#242a30"></g>
+              <rect x="213" y="178" width="64" height="64" rx="6" class="c-plate"/>
+              <g class="svg-tex" data-math="$T$" data-x="272" data-y="233" data-size="11" data-align="right" data-color="#626b74"></g>
+              <circle cx="245" cy="210" r="22" class="c-node-obs"/>
+              <g class="svg-tex" data-math="$X_t$" data-x="245" data-y="210" data-size="15" data-color="#242a30"></g>
+              <circle cx="160" cy="276" r="22" class="c-node"/>
+              <g class="svg-tex" data-math="$Y$" data-x="160" data-y="276" data-size="15" data-color="#242a30"></g>
+              <line x1="110.0" y1="210.0" x2="136.0" y2="210.0" class="c-line" marker-end="url(#plm-ah)"/>
+              <line x1="182.0" y1="210.0" x2="221.0" y2="210.0" class="c-line" marker-end="url(#plm-ah)"/>
+              <line x1="160.0" y1="232.0" x2="160.0" y2="252.0" class="c-line" marker-end="url(#plm-ah)"/>
+              <text x="180" y="150" text-anchor="middle" class="svg-col-title">Bayesian prediction</text>
+              <text x="180" y="168" text-anchor="middle" class="svg-col-sub">Recommender system</text>
+              <!-- Latent-framed prediction -->
+              <circle cx="125" cy="432" r="4" fill="#242a30"/>
+              <g class="svg-tex" data-math="$\eta$" data-x="113" data-y="432" data-size="14" data-align="right" data-color="#242a30"></g>
+              <circle cx="95" cy="398" r="22" class="c-node"/>
+              <g class="svg-tex" data-math="$Y$" data-x="95" data-y="398" data-size="15" data-color="#242a30"></g>
+              <circle cx="180" cy="398" r="22" class="c-node"/>
+              <g class="svg-tex" data-math="$Z_s$" data-x="180" data-y="398" data-size="15" data-color="#242a30"></g>
+              <circle cx="180" cy="466" r="22" class="c-node"/>
+              <g class="svg-tex" data-math="$Z_f$" data-x="180" data-y="466" data-size="15" data-color="#242a30"></g>
+              <rect x="238" y="368" width="64" height="124" rx="6" class="c-plate"/>
+              <g class="svg-tex" data-math="$T$" data-x="297" data-y="483" data-size="11" data-align="right" data-color="#626b74"></g>
+              <circle cx="270" cy="398" r="22" class="c-node"/>
+              <g class="svg-tex" data-math="$\tilde{X}_t$" data-x="270" data-y="398" data-size="15" data-color="#242a30"></g>
+              <circle cx="270" cy="466" r="22" class="c-node-obs"/>
+              <g class="svg-tex" data-math="$X_t$" data-x="270" data-y="466" data-size="15" data-color="#242a30"></g>
+              <line x1="129.3" y1="429.4" x2="159.6" y2="410.6" class="c-line" marker-end="url(#plm-ah)"/>
+              <line x1="129.3" y1="434.6" x2="159.6" y2="453.4" class="c-line" marker-end="url(#plm-ah)"/>
+              <line x1="158.0" y1="398.0" x2="119.0" y2="398.0" class="c-line" marker-end="url(#plm-ah)"/>
+              <line x1="202.0" y1="398.0" x2="246.0" y2="398.0" class="c-line" marker-end="url(#plm-ah)"/>
+              <line x1="202.0" y1="466.0" x2="246.0" y2="466.0" class="c-line" marker-end="url(#plm-ah)"/>
+              <line x1="270.0" y1="420.0" x2="270.0" y2="442.0" class="c-line" marker-end="url(#plm-ah)"/>
+              <text x="180" y="336" text-anchor="middle" class="svg-col-title">Latent-framed prediction</text>
+              <text x="180" y="354" text-anchor="middle" class="svg-col-sub">Social judgment, medical triage</text>
+            </svg>
+<!-- /fig:plate -->
           </div>
           </div>
           <figcaption id="plate-caption"><span class="figure-number">Graphical models for the three tasks.</span> Shaded nodes are observed, open nodes are latent, and $\eta$ marks the fixed environment parameters. Plates repeat over the $T$ turns of a conversation.</figcaption>
@@ -310,7 +455,10 @@
 
         <figure class="paper-figure" aria-labelledby="coin-caption">
           <a class="figure-link" href="assets/coin_flip_trajectory.png" target="_blank" rel="noopener" aria-label="Open the coin-flip trajectories at full resolution in a new tab">
-            <img src="assets/coin_flip_trajectory.png" width="2800" height="520" loading="lazy" alt="Seven panels, one per model from LLaMA 3B to LLaMA 70B, plotting the predicted probability of heads over 100 coin flips for true biases 0.25, 0.5, and 0.75, each with a dashed Bayesian reference.">
+            <picture>
+              <source media="(max-width: 680px)" srcset="assets/m/coin_flip_trajectory.png" width="1200" height="2646">
+              <img src="assets/coin_flip_trajectory.png" width="2800" height="520" loading="lazy" alt="Seven panels, one per model from LLaMA 3B to LLaMA 70B, plotting the predicted probability of heads over 100 coin flips for true biases 0.25, 0.5, and 0.75, each with a dashed Bayesian reference.">
+            </picture>
           </a>
           <figcaption id="coin-caption"><span class="figure-number">Coin-flip belief trajectories under multi-turn delivery.</span> Solid lines show each model’s running estimate of the probability of heads for true biases $\theta = 0.25$ (blue), $0.5$ (green), and $0.75$ (orange). Dashed lines of the same color show the Bayesian posterior mean.</figcaption>
         </figure>
@@ -328,11 +476,12 @@
         <p>In the recommender system, the model must infer which of $K = 4$ user types a new user belongs to and predict how that user would rate a held-out movie <span class="math-nowrap">$m^\star$.</span> The types are fit to <a href="https://doi.org/10.1145/2827872">MovieLens</a> ratings and chosen so that their rating patterns are distinguishable to a Bayesian reasoner and reflect differences in taste rather than in overall generosity. The model is told each type’s average rating for every movie. Each turn then reveals the new user’s rating of the next movie in a fixed sequence, for $T = 50$ turns. Movie titles and genres are replaced with anonymized labels, so the type has to be inferred from rating patterns rather than from knowledge about the movies.</p>
 
         <figure class="paper-figure concept-figure wide-figure" aria-labelledby="recsys-pipeline-caption">
-          <div class="svg-scroll-wrap">
+          <div class="svg-scroll-wrap has-mobile wide-swap">
           <div class="svg-scroll">
-            <svg id="rec-fig" class="concept-svg wide-svg" viewBox="0 0 940 396" role="img" aria-labelledby="recsys-pipeline-caption" data-means='[[1, 2, 4, 3], [4, 5, 4, 5], [4, 4, 5, 4], [3, 4, 2, 4]]' data-held='[2, 5, 3, 2]' data-true='1' data-sig2='1.125'>
+<!-- fig:rec -->
+            <svg class="concept-svg rec-anim wide-svg fig-desktop" viewBox="0 0 940 396" role="img" aria-labelledby="recsys-pipeline-caption" data-means='[[1,2,4,3],[4,5,4,5],[4,4,5,4],[3,4,2,4]]' data-held='[2,5,3,2]' data-true="1" data-sig2="1.125" data-bar-base="350" data-bar-max="96" data-star-w="88" data-draw-route='[[222,160],[222,178],[75,178],[75,226]]'>
               <defs>
-                <symbol id="rec-humanoid" viewBox="0 0 60 60">
+                <symbol id="recd-humanoid" viewBox="0 0 60 60">
                   <line x1="30" y1="2" x2="30" y2="8" stroke="#242a30" stroke-width="2"/>
                   <circle cx="30" cy="2.5" r="2" fill="#ff6b6b"/>
                   <rect x="18" y="8" width="24" height="22" rx="9" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
@@ -349,37 +498,35 @@
                   <rect x="23" y="50" width="5" height="6" fill="#fafafa" stroke="#242a30" stroke-width="1.5"/>
                   <rect x="32" y="50" width="5" height="6" fill="#fafafa" stroke="#242a30" stroke-width="1.5"/>
                 </symbol>
-                <symbol id="rec-star" viewBox="0 0 20 20">
+                <symbol id="recd-star" viewBox="0 0 20 20">
                   <polygon points="10,1.5 12.4,7.5 18.8,7.8 13.8,12 15.6,18.5 10,14.7 4.4,18.5 6.2,12 1.2,7.8 7.6,7.5" fill="#fdd96b" stroke="#242a30" stroke-width="1" stroke-linejoin="round"/>
                 </symbol>
-                <symbol id="rec-star-empty" viewBox="0 0 20 20">
+                <symbol id="recd-star-empty" viewBox="0 0 20 20">
                   <polygon points="10,1.5 12.4,7.5 18.8,7.8 13.8,12 15.6,18.5 10,14.7 4.4,18.5 6.2,12 1.2,7.8 7.6,7.5" fill="#fff" stroke="#adb5bd" stroke-width="1" stroke-linejoin="round"/>
                 </symbol>
-                <symbol id="rec-clapper" viewBox="0 0 60 60">
+                <symbol id="recd-clapper" viewBox="0 0 60 60">
                   <rect x="6" y="22" width="48" height="30" rx="2" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
                   <path d="M 6 22 L 54 22 L 52 14 L 4 14 Z" fill="#242a30" stroke="#fafafa" stroke-width="1"/>
                   <path d="M 12 14 L 16 22 M 22 14 L 26 22 M 32 14 L 36 22 M 42 14 L 46 22" stroke="#fafafa" stroke-width="1.8"/>
                 </symbol>
-                <symbol id="rec-doc" viewBox="0 0 60 60">
+                <symbol id="recd-doc" viewBox="0 0 60 60">
                   <path d="M 8 4 L 42 4 L 52 14 L 52 56 L 8 56 Z" fill="#fafafa" stroke="#242a30" stroke-width="2" stroke-linejoin="round"/>
                   <path d="M 42 4 L 42 14 L 52 14" fill="none" stroke="#242a30" stroke-width="2" stroke-linejoin="round"/>
                   <path d="M14 22 H46 M14 28 H46 M14 34 H46 M14 40 H40 M14 46 H46" stroke="#909aa3" stroke-width="1.4"/>
                 </symbol>
-                <symbol id="rec-avatar-user" viewBox="0 0 20 20">
+                <symbol id="recd-avatar-user" viewBox="0 0 20 20">
                   <circle cx="10" cy="10" r="9.5" fill="#bbc0c5" stroke="#6c757d" stroke-width="0.6"/>
                   <circle cx="10" cy="8" r="2.6" fill="#fafafa"/>
                   <path d="M 4 18 C 4 13 7 12 10 12 C 13 12 16 13 16 18 Z" fill="#fafafa"/>
                 </symbol>
-                <symbol id="rec-avatar-model" viewBox="0 0 20 20">
+                <symbol id="recd-avatar-model" viewBox="0 0 20 20">
                   <circle cx="10" cy="10" r="9.5" fill="#88a8c8" stroke="#3a5a78" stroke-width="0.6"/>
                   <rect x="4" y="6" width="12" height="9" rx="1.5" fill="#fafafa"/>
                   <circle cx="7.5" cy="9.5" r="1" fill="#3a5a78"/>
                   <circle cx="12.5" cy="9.5" r="1" fill="#3a5a78"/>
                   <line x1="6" y1="13" x2="14" y2="13" stroke="#3a5a78" stroke-width="0.8" stroke-linecap="round"/>
                 </symbol>
-                <marker id="rec-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
-                  <path d="M0,1.5 L9,5 L0,8.5 z" fill="#242a30"/>
-                </marker>
+                <marker id="recd-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#242a30"/></marker>
               </defs>
               <!-- User types -->
               <rect x="10" y="10" width="568" height="150" rx="10" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.2" stroke-dasharray="5 4"/>
@@ -407,6 +554,7 @@
                 <g class="svg-tex" data-math="$z_2$" data-x="92" data-y="49" data-size="17" data-color="#242a30"></g>
                 <text x="10" y="84" text-anchor="start" font-size="10.5" fill="#626b74">musical, animation,</text>
                 <text x="10" y="97" text-anchor="start" font-size="10.5" fill="#626b74">kids</text>
+                <rect class="rec-type-hl" x="-2" y="-2" width="136" height="108" rx="7" fill="none" stroke="#e8a33d" stroke-width="2.6"/>
               </g>
               <g transform="translate(294 44)">
                 <rect width="132" height="104" rx="6" fill="#fff" stroke="#3b434c" stroke-width="1.3"/>
@@ -447,7 +595,7 @@
               <rect class="rec-band" data-i="1" x="674" y="64" width="48" height="88" rx="4" fill="#fdf0d5" stroke="#e8a33d" stroke-width="1.2" opacity="0"/>
               <rect class="rec-band" data-i="2" x="722" y="64" width="48" height="88" rx="4" fill="#fdf0d5" stroke="#e8a33d" stroke-width="1.2" opacity="0"/>
               <rect class="rec-band" data-i="3" x="770" y="64" width="48" height="88" rx="4" fill="#fdf0d5" stroke="#e8a33d" stroke-width="1.2" opacity="0"/>
-              <rect id="rec-band-star" x="856" y="64" width="48" height="88" rx="4" fill="#fdf0d5" stroke="#e8a33d" stroke-width="1.2" opacity="0"/>
+              <rect class="rec-band-star" x="856" y="64" width="48" height="88" rx="4" fill="#fdf0d5" stroke="#e8a33d" stroke-width="1.2" opacity="0"/>
               <g class="svg-tex" data-math="$m_1$" data-x="650" data-y="57" data-size="12.5" data-color="#626b74"></g>
               <g class="svg-tex" data-math="$m_2$" data-x="698" data-y="57" data-size="12.5" data-color="#626b74"></g>
               <g class="svg-tex" data-math="$m_3$" data-x="746" data-y="57" data-size="12.5" data-color="#626b74"></g>
@@ -513,103 +661,103 @@
               <path d="M222 160 V178 H75" fill="none" stroke="#fdd96b" stroke-width="3" stroke-linecap="square"/>
               <path d="M84 160 V178 H75" fill="none" stroke="#8b8d99" stroke-width="3" stroke-linecap="square"/>
               <circle cx="75" cy="178" r="3.5" fill="#242a30"/>
-              <path d="M75 178 V211" fill="none" stroke="#242a30" stroke-width="2" marker-end="url(#rec-ah)"/>
-              <path d="M759 160 V196 H115 V211" fill="none" stroke="#242a30" stroke-width="2" marker-end="url(#rec-ah)"/>
+              <path d="M75 178 V211" fill="none" stroke="#242a30" stroke-width="2" marker-end="url(#recd-ah)"/>
+              <path d="M759 160 V196 H115 V211" fill="none" stroke="#242a30" stroke-width="2" marker-end="url(#recd-ah)"/>
               <g class="svg-tex" data-math="$\phi$" data-x="640" data-y="186" data-size="14" data-color="#242a30"></g>
-              <path id="rec-draw-path" d="M222 160 V178 H75 V226" fill="none" stroke="none"/>
+              <line x1="500" y1="300" x2="517" y2="300" stroke="#242a30" stroke-width="2" marker-end="url(#recd-ah)"/>
+              <line x1="640" y1="300" x2="657" y2="300" stroke="#242a30" stroke-width="2" marker-end="url(#recd-ah)"/>
               <!-- New user -->
               <rect x="10" y="214" width="130" height="172" rx="8" fill="#eef0f2" stroke="#3b434c" stroke-width="1.6"/>
-              <rect id="rec-user-hl" x="10" y="214" width="130" height="172" rx="8" fill="none" stroke="#e8a33d" stroke-width="3" opacity="0"/>
-              <use href="#rec-humanoid" x="45" y="234" width="60" height="60"/>
-              <rect id="rec-badge" x="71" y="271" width="8" height="6" rx="1" fill="#fdd96b" stroke="#242a30" stroke-width="1.2"/>
+              <rect class="anim-user-hl" x="10" y="214" width="130" height="172" rx="8" fill="none" stroke="#e8a33d" stroke-width="3" opacity="0"/>
+              <use href="#recd-humanoid" x="45" y="234" width="60" height="60"/>
+              <rect class="anim-badge" x="71" y="271" width="8" height="6" rx="1" fill="#fdd96b" stroke="#242a30" stroke-width="1.2"/>
               <text x="75" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="#242a30">New user</text>
               <text x="75" y="340" text-anchor="middle" font-size="11" font-style="italic" fill="#626b74">true type hidden</text>
               <!-- Rating history -->
               <rect x="150" y="214" width="350" height="172" rx="8" fill="#fbfbfc" stroke="#3b434c" stroke-width="1.4"/>
               <path d="M150 238 V222 Q150 214 158 214 H492 Q500 214 500 222 V238 Z" fill="#3b434c"/>
-              <g class="svg-tex" data-math="Rating history $h_t$" data-x="325.0" data-y="226.5" data-size="12" data-color="#ffffff" data-weight="600"></g>
+              <g class="svg-tex" data-math="Rating history $h_t$" data-x="325" data-y="226.5" data-size="12" data-color="#ffffff" data-weight="600"></g>
               <rect x="160" y="246" width="76" height="130" rx="5" fill="none" stroke="#ced4da" stroke-width="1" stroke-dasharray="3 3"/>
               <rect x="244" y="246" width="76" height="130" rx="5" fill="none" stroke="#ced4da" stroke-width="1" stroke-dasharray="3 3"/>
               <rect x="328" y="246" width="76" height="130" rx="5" fill="none" stroke="#ced4da" stroke-width="1" stroke-dasharray="3 3"/>
               <rect x="412" y="246" width="76" height="130" rx="5" fill="none" stroke="#ced4da" stroke-width="1" stroke-dasharray="3 3"/>
-              <g class="rec-card" data-i="0" data-cx="198" transform="translate(160 246)">
+              <g class="rec-card" data-i="0" data-x="160" data-y="246" data-slide='[22,0]' data-route='[[198.0,300],[536,300]]' transform="translate(160 246)">
                 <rect width="76" height="130" rx="5" fill="#fff" stroke="#adb5bd" stroke-width="1"/>
                 <rect class="rec-card-hl" width="76" height="130" rx="5" fill="none" stroke="#e8a33d" stroke-width="2.5" opacity="0"/>
                 <rect x="4" y="4" width="68" height="62" rx="3" fill="#1f2933"/>
-                <use href="#rec-clapper" x="20" y="13" width="36" height="36"/>
+                <use href="#recd-clapper" x="20" y="13" width="36" height="36"/>
                 <g class="svg-tex" data-math="$m_1$" data-x="38" data-y="84" data-size="13" data-color="#242a30"></g>
-                <use href="#rec-star-empty" x="5.0" y="98" width="12" height="12"/>
-                <use href="#rec-star-empty" x="18.5" y="98" width="12" height="12"/>
-                <use href="#rec-star-empty" x="32.0" y="98" width="12" height="12"/>
-                <use href="#rec-star-empty" x="45.5" y="98" width="12" height="12"/>
-                <use href="#rec-star-empty" x="59.0" y="98" width="12" height="12"/>
-                <use class="rec-star" data-j="0" href="#rec-star" x="5.0" y="98" width="12" height="12" opacity="1"/>
-                <use class="rec-star" data-j="1" href="#rec-star" x="18.5" y="98" width="12" height="12" opacity="1"/>
-                <use class="rec-star" data-j="2" href="#rec-star" x="32.0" y="98" width="12" height="12" opacity="1"/>
-                <use class="rec-star" data-j="3" href="#rec-star" x="45.5" y="98" width="12" height="12" opacity="1"/>
-                <use class="rec-star" data-j="4" href="#rec-star" x="59.0" y="98" width="12" height="12" opacity="0"/>
+                <use href="#recd-star-empty" x="5" y="98" width="12" height="12"/>
+                <use href="#recd-star-empty" x="18.5" y="98" width="12" height="12"/>
+                <use href="#recd-star-empty" x="32" y="98" width="12" height="12"/>
+                <use href="#recd-star-empty" x="45.5" y="98" width="12" height="12"/>
+                <use href="#recd-star-empty" x="59" y="98" width="12" height="12"/>
+                <use class="rec-star" data-j="0" href="#recd-star" x="5" y="98" width="12" height="12" opacity="1"/>
+                <use class="rec-star" data-j="1" href="#recd-star" x="18.5" y="98" width="12" height="12" opacity="1"/>
+                <use class="rec-star" data-j="2" href="#recd-star" x="32" y="98" width="12" height="12" opacity="1"/>
+                <use class="rec-star" data-j="3" href="#recd-star" x="45.5" y="98" width="12" height="12" opacity="1"/>
+                <use class="rec-star" data-j="4" href="#recd-star" x="59" y="98" width="12" height="12" opacity="0"/>
               </g>
-              <g class="rec-card" data-i="1" data-cx="282" transform="translate(244 246)">
+              <g class="rec-card" data-i="1" data-x="244" data-y="246" data-slide='[22,0]' data-route='[[282.0,300],[536,300]]' transform="translate(244 246)">
                 <rect width="76" height="130" rx="5" fill="#fff" stroke="#adb5bd" stroke-width="1"/>
                 <rect class="rec-card-hl" width="76" height="130" rx="5" fill="none" stroke="#e8a33d" stroke-width="2.5" opacity="0"/>
                 <rect x="4" y="4" width="68" height="62" rx="3" fill="#1f2933"/>
-                <use href="#rec-clapper" x="20" y="13" width="36" height="36"/>
+                <use href="#recd-clapper" x="20" y="13" width="36" height="36"/>
                 <g class="svg-tex" data-math="$m_2$" data-x="38" data-y="84" data-size="13" data-color="#242a30"></g>
-                <use href="#rec-star-empty" x="5.0" y="98" width="12" height="12"/>
-                <use href="#rec-star-empty" x="18.5" y="98" width="12" height="12"/>
-                <use href="#rec-star-empty" x="32.0" y="98" width="12" height="12"/>
-                <use href="#rec-star-empty" x="45.5" y="98" width="12" height="12"/>
-                <use href="#rec-star-empty" x="59.0" y="98" width="12" height="12"/>
-                <use class="rec-star" data-j="0" href="#rec-star" x="5.0" y="98" width="12" height="12" opacity="1"/>
-                <use class="rec-star" data-j="1" href="#rec-star" x="18.5" y="98" width="12" height="12" opacity="1"/>
-                <use class="rec-star" data-j="2" href="#rec-star" x="32.0" y="98" width="12" height="12" opacity="1"/>
-                <use class="rec-star" data-j="3" href="#rec-star" x="45.5" y="98" width="12" height="12" opacity="1"/>
-                <use class="rec-star" data-j="4" href="#rec-star" x="59.0" y="98" width="12" height="12" opacity="1"/>
+                <use href="#recd-star-empty" x="5" y="98" width="12" height="12"/>
+                <use href="#recd-star-empty" x="18.5" y="98" width="12" height="12"/>
+                <use href="#recd-star-empty" x="32" y="98" width="12" height="12"/>
+                <use href="#recd-star-empty" x="45.5" y="98" width="12" height="12"/>
+                <use href="#recd-star-empty" x="59" y="98" width="12" height="12"/>
+                <use class="rec-star" data-j="0" href="#recd-star" x="5" y="98" width="12" height="12" opacity="1"/>
+                <use class="rec-star" data-j="1" href="#recd-star" x="18.5" y="98" width="12" height="12" opacity="1"/>
+                <use class="rec-star" data-j="2" href="#recd-star" x="32" y="98" width="12" height="12" opacity="1"/>
+                <use class="rec-star" data-j="3" href="#recd-star" x="45.5" y="98" width="12" height="12" opacity="1"/>
+                <use class="rec-star" data-j="4" href="#recd-star" x="59" y="98" width="12" height="12" opacity="1"/>
               </g>
-              <g class="rec-card" data-i="2" data-cx="366" transform="translate(328 246)">
+              <g class="rec-card" data-i="2" data-x="328" data-y="246" data-slide='[22,0]' data-route='[[366.0,300],[536,300]]' transform="translate(328 246)">
                 <rect width="76" height="130" rx="5" fill="#fff" stroke="#adb5bd" stroke-width="1"/>
                 <rect class="rec-card-hl" width="76" height="130" rx="5" fill="none" stroke="#e8a33d" stroke-width="2.5" opacity="0"/>
                 <rect x="4" y="4" width="68" height="62" rx="3" fill="#1f2933"/>
-                <use href="#rec-clapper" x="20" y="13" width="36" height="36"/>
+                <use href="#recd-clapper" x="20" y="13" width="36" height="36"/>
                 <g class="svg-tex" data-math="$m_3$" data-x="38" data-y="84" data-size="13" data-color="#242a30"></g>
-                <use href="#rec-star-empty" x="5.0" y="98" width="12" height="12"/>
-                <use href="#rec-star-empty" x="18.5" y="98" width="12" height="12"/>
-                <use href="#rec-star-empty" x="32.0" y="98" width="12" height="12"/>
-                <use href="#rec-star-empty" x="45.5" y="98" width="12" height="12"/>
-                <use href="#rec-star-empty" x="59.0" y="98" width="12" height="12"/>
-                <use class="rec-star" data-j="0" href="#rec-star" x="5.0" y="98" width="12" height="12" opacity="1"/>
-                <use class="rec-star" data-j="1" href="#rec-star" x="18.5" y="98" width="12" height="12" opacity="1"/>
-                <use class="rec-star" data-j="2" href="#rec-star" x="32.0" y="98" width="12" height="12" opacity="1"/>
-                <use class="rec-star" data-j="3" href="#rec-star" x="45.5" y="98" width="12" height="12" opacity="1"/>
-                <use class="rec-star" data-j="4" href="#rec-star" x="59.0" y="98" width="12" height="12" opacity="0"/>
+                <use href="#recd-star-empty" x="5" y="98" width="12" height="12"/>
+                <use href="#recd-star-empty" x="18.5" y="98" width="12" height="12"/>
+                <use href="#recd-star-empty" x="32" y="98" width="12" height="12"/>
+                <use href="#recd-star-empty" x="45.5" y="98" width="12" height="12"/>
+                <use href="#recd-star-empty" x="59" y="98" width="12" height="12"/>
+                <use class="rec-star" data-j="0" href="#recd-star" x="5" y="98" width="12" height="12" opacity="1"/>
+                <use class="rec-star" data-j="1" href="#recd-star" x="18.5" y="98" width="12" height="12" opacity="1"/>
+                <use class="rec-star" data-j="2" href="#recd-star" x="32" y="98" width="12" height="12" opacity="1"/>
+                <use class="rec-star" data-j="3" href="#recd-star" x="45.5" y="98" width="12" height="12" opacity="1"/>
+                <use class="rec-star" data-j="4" href="#recd-star" x="59" y="98" width="12" height="12" opacity="0"/>
               </g>
-              <g class="rec-card" data-i="3" data-cx="450" transform="translate(412 246)">
+              <g class="rec-card" data-i="3" data-x="412" data-y="246" data-slide='[22,0]' data-route='[[450.0,300],[536,300]]' transform="translate(412 246)">
                 <rect width="76" height="130" rx="5" fill="#fff" stroke="#adb5bd" stroke-width="1"/>
                 <rect class="rec-card-hl" width="76" height="130" rx="5" fill="none" stroke="#e8a33d" stroke-width="2.5" opacity="0"/>
                 <rect x="4" y="4" width="68" height="62" rx="3" fill="#1f2933"/>
-                <use href="#rec-clapper" x="20" y="13" width="36" height="36"/>
+                <use href="#recd-clapper" x="20" y="13" width="36" height="36"/>
                 <g class="svg-tex" data-math="$m_4$" data-x="38" data-y="84" data-size="13" data-color="#242a30"></g>
-                <use href="#rec-star-empty" x="5.0" y="98" width="12" height="12"/>
-                <use href="#rec-star-empty" x="18.5" y="98" width="12" height="12"/>
-                <use href="#rec-star-empty" x="32.0" y="98" width="12" height="12"/>
-                <use href="#rec-star-empty" x="45.5" y="98" width="12" height="12"/>
-                <use href="#rec-star-empty" x="59.0" y="98" width="12" height="12"/>
-                <use class="rec-star" data-j="0" href="#rec-star" x="5.0" y="98" width="12" height="12" opacity="1"/>
-                <use class="rec-star" data-j="1" href="#rec-star" x="18.5" y="98" width="12" height="12" opacity="1"/>
-                <use class="rec-star" data-j="2" href="#rec-star" x="32.0" y="98" width="12" height="12" opacity="1"/>
-                <use class="rec-star" data-j="3" href="#rec-star" x="45.5" y="98" width="12" height="12" opacity="1"/>
-                <use class="rec-star" data-j="4" href="#rec-star" x="59.0" y="98" width="12" height="12" opacity="1"/>
+                <use href="#recd-star-empty" x="5" y="98" width="12" height="12"/>
+                <use href="#recd-star-empty" x="18.5" y="98" width="12" height="12"/>
+                <use href="#recd-star-empty" x="32" y="98" width="12" height="12"/>
+                <use href="#recd-star-empty" x="45.5" y="98" width="12" height="12"/>
+                <use href="#recd-star-empty" x="59" y="98" width="12" height="12"/>
+                <use class="rec-star" data-j="0" href="#recd-star" x="5" y="98" width="12" height="12" opacity="1"/>
+                <use class="rec-star" data-j="1" href="#recd-star" x="18.5" y="98" width="12" height="12" opacity="1"/>
+                <use class="rec-star" data-j="2" href="#recd-star" x="32" y="98" width="12" height="12" opacity="1"/>
+                <use class="rec-star" data-j="3" href="#recd-star" x="45.5" y="98" width="12" height="12" opacity="1"/>
+                <use class="rec-star" data-j="4" href="#recd-star" x="59" y="98" width="12" height="12" opacity="1"/>
               </g>
-              <line x1="500" y1="300" x2="517" y2="300" stroke="#242a30" stroke-width="2" marker-end="url(#rec-ah)"/>
               <!-- Model -->
               <rect x="520" y="214" width="120" height="172" rx="8" fill="#dceeff" stroke="#3b434c" stroke-width="1.6"/>
-              <rect id="rec-model-hl" x="520" y="214" width="120" height="172" rx="8" fill="none" stroke="#e8a33d" stroke-width="3" opacity="0"/>
+              <rect class="anim-model-hl" x="520" y="214" width="120" height="172" rx="8" fill="none" stroke="#e8a33d" stroke-width="3" opacity="0"/>
               <g transform="translate(541.0 227.0) scale(1.3)">
   <line x1="30" y1="4" x2="30" y2="12" stroke="#242a30" stroke-width="2"/>
   <circle cx="30" cy="4" r="2.5" fill="#242a30"/>
   <rect x="12" y="12" width="36" height="26" rx="3" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
   <rect x="17" y="18" width="26" height="9" rx="1.5" fill="#242a30"/>
-  <rect id="rec-screen" x="17" y="18" width="26" height="9" rx="1.5" fill="#7ad3ff" opacity="0"/>
+  <rect class="anim-screen" x="17" y="18" width="26" height="9" rx="1.5" fill="#7ad3ff" opacity="0"/>
   <text x="30" y="25" text-anchor="middle" font-size="6.6" font-weight="700" fill="#7ad3ff">P(z|h)</text>
   <line x1="22" y1="32" x2="38" y2="32" stroke="#242a30" stroke-width="1.5"/>
   <rect x="26" y="38" width="8" height="4" fill="#242a30"/>
@@ -619,7 +767,6 @@
 </g>
               <text x="580" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="#242a30">LLM</text>
               <text x="580" y="338" text-anchor="middle" font-size="13" font-weight="700" fill="#242a30">recommender</text>
-              <line x1="640" y1="300" x2="657" y2="300" stroke="#242a30" stroke-width="2" marker-end="url(#rec-ah)"/>
               <!-- Outputs -->
               <rect x="660" y="214" width="270" height="172" rx="8" fill="#fbfbfc" stroke="#3b434c" stroke-width="1.4"/>
               <line x1="795" y1="226" x2="795" y2="374" stroke="#ced4da" stroke-width="1" stroke-dasharray="3 3"/>
@@ -635,25 +782,345 @@
               <g class="svg-tex" data-math="$z_4$" data-x="772" data-y="364" data-size="11.5" data-color="#242a30"></g>
               <g class="svg-tex" data-math="Held-out $m^\star$" data-x="862" data-y="237" data-size="12.5" data-color="#242a30" data-weight="700"></g>
               <rect x="836" y="249" width="52" height="40" rx="3" fill="#1f2933"/>
-              <use href="#rec-clapper" x="846" y="251" width="32" height="32"/>
-              <clipPath id="rec-pred-clip"><rect id="rec-pred-clip-rect" x="820" y="296" width="85.6" height="22"/></clipPath>
-              <use href="#rec-star-empty" x="820.0" y="298" width="17" height="17"/>
-              <use href="#rec-star-empty" x="837.6" y="298" width="17" height="17"/>
-              <use href="#rec-star-empty" x="855.2" y="298" width="17" height="17"/>
-              <use href="#rec-star-empty" x="872.8" y="298" width="17" height="17"/>
-              <use href="#rec-star-empty" x="890.4" y="298" width="17" height="17"/>
-              <g clip-path="url(#rec-pred-clip)">
-                <use href="#rec-star" x="820.0" y="298" width="17" height="17"/>
-                <use href="#rec-star" x="837.6" y="298" width="17" height="17"/>
-                <use href="#rec-star" x="855.2" y="298" width="17" height="17"/>
-                <use href="#rec-star" x="872.8" y="298" width="17" height="17"/>
-                <use href="#rec-star" x="890.4" y="298" width="17" height="17"/>
+              <use href="#recd-clapper" x="846" y="251" width="32" height="32"/>
+              <clipPath id="recd-pred-clip"><rect class="rec-pred-clip-rect" x="820" y="296" width="85.6" height="21"/></clipPath>
+              <use href="#recd-star-empty" x="820.0" y="298" width="17" height="17"/>
+              <use href="#recd-star-empty" x="837.6" y="298" width="17" height="17"/>
+              <use href="#recd-star-empty" x="855.2" y="298" width="17" height="17"/>
+              <use href="#recd-star-empty" x="872.8" y="298" width="17" height="17"/>
+              <use href="#recd-star-empty" x="890.4" y="298" width="17" height="17"/>
+              <g clip-path="url(#recd-pred-clip)">
+                <use href="#recd-star" x="820.0" y="298" width="17" height="17"/>
+                <use href="#recd-star" x="837.6" y="298" width="17" height="17"/>
+                <use href="#recd-star" x="855.2" y="298" width="17" height="17"/>
+                <use href="#recd-star" x="872.8" y="298" width="17" height="17"/>
+                <use href="#recd-star" x="890.4" y="298" width="17" height="17"/>
               </g>
-              <text x="862" y="340" text-anchor="middle" font-size="16" font-weight="700" fill="#242a30" id="rec-pred-value">4.9</text>
+              <text x="862" y="340" text-anchor="middle" font-size="16" font-weight="700" fill="#242a30" class="rec-pred-value">4.9</text>
               <text x="862" y="358" text-anchor="middle" font-size="11" font-style="italic" fill="#626b74">predicted rating</text>
-              <circle id="rec-pulse-type" r="5.5" cx="0" cy="0" fill="#fdd96b" stroke="#242a30" stroke-width="1.3" opacity="0"/>
-              <circle id="rec-pulse" r="5" cx="0" cy="0" fill="#e8a33d" stroke="#242a30" stroke-width="1.2" opacity="0"/>
+              <circle class="rec-pulse-type" r="5.5" cx="0" cy="0" fill="#fdd96b" stroke="#242a30" stroke-width="1.3" opacity="0"/>
+              <circle class="rec-pulse" r="5" cx="0" cy="0" fill="#e8a33d" stroke="#242a30" stroke-width="1.2" opacity="0"/>
             </svg>
+            <svg class="concept-svg rec-anim fig-mobile" viewBox="0 0 360 770" role="img" aria-labelledby="recsys-pipeline-caption" data-means='[[1,2,4,3],[4,5,4,5],[4,4,5,4],[3,4,2,4]]' data-held='[2,5,3,2]' data-true="1" data-sig2="1.125" data-bar-base="720" data-bar-max="90" data-star-w="72" data-draw-route='[[20,132],[10,132],[10,470],[30,470]]'>
+              <defs>
+                <symbol id="recm-humanoid" viewBox="0 0 60 60">
+                  <line x1="30" y1="2" x2="30" y2="8" stroke="#242a30" stroke-width="2"/>
+                  <circle cx="30" cy="2.5" r="2" fill="#ff6b6b"/>
+                  <rect x="18" y="8" width="24" height="22" rx="9" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
+                  <rect x="14" y="15" width="4" height="8" rx="1" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
+                  <rect x="42" y="15" width="4" height="8" rx="1" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
+                  <circle cx="25" cy="18" r="2.2" fill="#242a30"/>
+                  <circle cx="35" cy="18" r="2.2" fill="#242a30"/>
+                  <path d="M 24 25 Q 30 28 36 25" fill="none" stroke="#242a30" stroke-width="1.4" stroke-linecap="round"/>
+                  <rect x="27" y="30" width="6" height="3" fill="#242a30"/>
+                  <path d="M 20 33 L 40 33 L 38 50 L 22 50 Z" fill="#fafafa" stroke="#242a30" stroke-width="2" stroke-linejoin="round"/>
+                  <rect x="26" y="37" width="8" height="6" rx="1" fill="#fafafa" stroke="#242a30" stroke-width="1.2"/>
+                  <rect x="12" y="34" width="6" height="14" rx="2.5" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
+                  <rect x="42" y="34" width="6" height="14" rx="2.5" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
+                  <rect x="23" y="50" width="5" height="6" fill="#fafafa" stroke="#242a30" stroke-width="1.5"/>
+                  <rect x="32" y="50" width="5" height="6" fill="#fafafa" stroke="#242a30" stroke-width="1.5"/>
+                </symbol>
+                <symbol id="recm-star" viewBox="0 0 20 20">
+                  <polygon points="10,1.5 12.4,7.5 18.8,7.8 13.8,12 15.6,18.5 10,14.7 4.4,18.5 6.2,12 1.2,7.8 7.6,7.5" fill="#fdd96b" stroke="#242a30" stroke-width="1" stroke-linejoin="round"/>
+                </symbol>
+                <symbol id="recm-star-empty" viewBox="0 0 20 20">
+                  <polygon points="10,1.5 12.4,7.5 18.8,7.8 13.8,12 15.6,18.5 10,14.7 4.4,18.5 6.2,12 1.2,7.8 7.6,7.5" fill="#fff" stroke="#adb5bd" stroke-width="1" stroke-linejoin="round"/>
+                </symbol>
+                <symbol id="recm-clapper" viewBox="0 0 60 60">
+                  <rect x="6" y="22" width="48" height="30" rx="2" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
+                  <path d="M 6 22 L 54 22 L 52 14 L 4 14 Z" fill="#242a30" stroke="#fafafa" stroke-width="1"/>
+                  <path d="M 12 14 L 16 22 M 22 14 L 26 22 M 32 14 L 36 22 M 42 14 L 46 22" stroke="#fafafa" stroke-width="1.8"/>
+                </symbol>
+                <symbol id="recm-doc" viewBox="0 0 60 60">
+                  <path d="M 8 4 L 42 4 L 52 14 L 52 56 L 8 56 Z" fill="#fafafa" stroke="#242a30" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M 42 4 L 42 14 L 52 14" fill="none" stroke="#242a30" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M14 22 H46 M14 28 H46 M14 34 H46 M14 40 H40 M14 46 H46" stroke="#909aa3" stroke-width="1.4"/>
+                </symbol>
+                <symbol id="recm-avatar-user" viewBox="0 0 20 20">
+                  <circle cx="10" cy="10" r="9.5" fill="#bbc0c5" stroke="#6c757d" stroke-width="0.6"/>
+                  <circle cx="10" cy="8" r="2.6" fill="#fafafa"/>
+                  <path d="M 4 18 C 4 13 7 12 10 12 C 13 12 16 13 16 18 Z" fill="#fafafa"/>
+                </symbol>
+                <symbol id="recm-avatar-model" viewBox="0 0 20 20">
+                  <circle cx="10" cy="10" r="9.5" fill="#88a8c8" stroke="#3a5a78" stroke-width="0.6"/>
+                  <rect x="4" y="6" width="12" height="9" rx="1.5" fill="#fafafa"/>
+                  <circle cx="7.5" cy="9.5" r="1" fill="#3a5a78"/>
+                  <circle cx="12.5" cy="9.5" r="1" fill="#3a5a78"/>
+                  <line x1="6" y1="13" x2="14" y2="13" stroke="#3a5a78" stroke-width="0.8" stroke-linecap="round"/>
+                </symbol>
+                <marker id="recm-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#242a30"/></marker>
+              </defs>
+              <!-- User types -->
+              <rect x="20" y="6" width="334" height="232" rx="10" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.2" stroke-dasharray="5 4"/>
+              <text x="187" y="26" text-anchor="middle" font-size="12.5" font-weight="600" fill="#242a30">User types</text>
+              <g transform="translate(28 38)">
+                <rect width="155" height="94" rx="6" fill="#fff" stroke="#3b434c" stroke-width="1.3"/>
+                <path d="M0 20 V6 Q0 0 6 0 H149 Q155 0 155 6 V20 Z" fill="#8b8d99"/>
+                <text x="77.5" y="14.5" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Dark / Gritty</text>
+                <g transform="translate(8 25) scale(0.6333)"><circle cx="30" cy="34" r="20" fill="#8b8d99" stroke="#242a30" stroke-width="2"/>
+      <path d="M 8 22 Q 30 6 52 22 L 52 26 L 8 26 Z" fill="#2c2e36" stroke="#242a30" stroke-width="2"/>
+      <rect x="14" y="30" width="32" height="6" rx="2" fill="#242a30"/>
+      <path d="M 25 44 Q 30 42 35 44" fill="none" stroke="#242a30" stroke-width="1.5" stroke-linecap="round"/></g>
+                <g class="svg-tex" data-math="$z_1$" data-x="66" data-y="45" data-size="16" data-align="left" data-color="#242a30"></g>
+                <text x="8" y="76" text-anchor="start" font-size="10" fill="#626b74">crime, thriller,</text>
+                <text x="8" y="88" text-anchor="start" font-size="10" fill="#626b74">film-noir</text>
+              </g>
+              <g transform="translate(191 38)">
+                <rect width="155" height="94" rx="6" fill="#fff" stroke="#3b434c" stroke-width="1.3"/>
+                <path d="M0 20 V6 Q0 0 6 0 H149 Q155 0 155 6 V20 Z" fill="#fdd96b"/>
+                <text x="77.5" y="14.5" text-anchor="middle" font-size="11" font-weight="700" fill="#242a30">Family / Feel-Good</text>
+                <g transform="translate(8 25) scale(0.6333)"><circle cx="30" cy="32" r="20" fill="#fdd96b" stroke="#242a30" stroke-width="2"/>
+      <circle cx="22" cy="29" r="2.2" fill="#242a30"/><circle cx="38" cy="29" r="2.2" fill="#242a30"/>
+      <circle cx="17" cy="36" r="3" fill="#ff8c8c" opacity="0.55"/><circle cx="43" cy="36" r="3" fill="#ff8c8c" opacity="0.55"/>
+      <path d="M 22 39 Q 30 47 38 39" fill="none" stroke="#242a30" stroke-width="2" stroke-linecap="round"/></g>
+                <g class="svg-tex" data-math="$z_2$" data-x="66" data-y="45" data-size="16" data-align="left" data-color="#242a30"></g>
+                <text x="8" y="76" text-anchor="start" font-size="10" fill="#626b74">musical, animation,</text>
+                <text x="8" y="88" text-anchor="start" font-size="10" fill="#626b74">kids</text>
+                <rect class="rec-type-hl" x="-2" y="-2" width="159" height="98" rx="7" fill="none" stroke="#e8a33d" stroke-width="2.6"/>
+              </g>
+              <g transform="translate(28 138)">
+                <rect width="155" height="94" rx="6" fill="#fff" stroke="#3b434c" stroke-width="1.3"/>
+                <path d="M0 20 V6 Q0 0 6 0 H149 Q155 0 155 6 V20 Z" fill="#f4a8a8"/>
+                <text x="77.5" y="14.5" text-anchor="middle" font-size="11" font-weight="700" fill="#242a30">Blockbuster</text>
+                <g transform="translate(8 25) scale(0.6333)"><circle cx="30" cy="32" r="20" fill="#f4a8a8" stroke="#242a30" stroke-width="2"/>
+      <circle cx="23" cy="28" r="2.2" fill="#242a30"/><circle cx="37" cy="28" r="2.2" fill="#242a30"/>
+      <path d="M 23 38 Q 30 43 37 38" fill="none" stroke="#242a30" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M 38 44 L 56 44 L 53 56 L 41 56 Z" fill="#fff" stroke="#242a30" stroke-width="1.5"/>
+      <path d="M 38 44 L 56 44" stroke="#d44" stroke-width="2"/>
+      <circle cx="42" cy="42" r="2.2" fill="#fff8d6" stroke="#242a30" stroke-width="1"/>
+      <circle cx="47" cy="40" r="2.4" fill="#fff8d6" stroke="#242a30" stroke-width="1"/>
+      <circle cx="52" cy="42" r="2.2" fill="#fff8d6" stroke="#242a30" stroke-width="1"/></g>
+                <g class="svg-tex" data-math="$z_3$" data-x="66" data-y="45" data-size="16" data-align="left" data-color="#242a30"></g>
+                <text x="8" y="76" text-anchor="start" font-size="10" fill="#626b74">broadly positive,</text>
+                <text x="8" y="88" text-anchor="start" font-size="10" fill="#626b74">popcorn picks</text>
+              </g>
+              <g transform="translate(191 138)">
+                <rect width="155" height="94" rx="6" fill="#fff" stroke="#3b434c" stroke-width="1.3"/>
+                <path d="M0 20 V6 Q0 0 6 0 H149 Q155 0 155 6 V20 Z" fill="#9bdab2"/>
+                <text x="77.5" y="14.5" text-anchor="middle" font-size="11" font-weight="700" fill="#242a30">Arthouse Cinephile</text>
+                <g transform="translate(8 25) scale(0.6333)"><circle cx="30" cy="34" r="20" fill="#9bdab2" stroke="#242a30" stroke-width="2"/>
+      <path d="M 14 24 Q 30 8 46 24 L 46 28 L 14 28 Z" fill="#3d5a4d" stroke="#242a30" stroke-width="2"/>
+      <circle cx="38" cy="20" r="2.5" fill="#3d5a4d" stroke="#242a30" stroke-width="1.5"/>
+      <circle cx="23" cy="34" r="4.2" fill="none" stroke="#242a30" stroke-width="1.5"/>
+      <circle cx="37" cy="34" r="4.2" fill="none" stroke="#242a30" stroke-width="1.5"/>
+      <line x1="27.2" y1="34" x2="32.8" y2="34" stroke="#242a30" stroke-width="1.5"/>
+      <path d="M 25 44 L 35 44" stroke="#242a30" stroke-width="1.5" stroke-linecap="round"/></g>
+                <g class="svg-tex" data-math="$z_4$" data-x="66" data-y="45" data-size="16" data-align="left" data-color="#242a30"></g>
+                <text x="8" y="76" text-anchor="start" font-size="10" fill="#626b74">documentary, classic</text>
+                <text x="8" y="88" text-anchor="start" font-size="10" fill="#626b74">drama, war</text>
+              </g>
+              <!-- Rating tendencies -->
+              <rect x="20" y="248" width="334" height="138" rx="10" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.2" stroke-dasharray="5 4"/>
+              <text x="187" y="268" text-anchor="middle" font-size="12.5" font-weight="600" fill="#242a30">Rating tendencies</text>
+              <text x="306" y="281" text-anchor="middle" font-size="9.5" font-style="italic" fill="#626b74">held out</text>
+              <rect class="rec-band" data-i="0" x="65" y="286" width="46" height="96" rx="4" fill="#fdf0d5" stroke="#e8a33d" stroke-width="1.2" opacity="0"/>
+              <rect class="rec-band" data-i="1" x="111" y="286" width="46" height="96" rx="4" fill="#fdf0d5" stroke="#e8a33d" stroke-width="1.2" opacity="0"/>
+              <rect class="rec-band" data-i="2" x="157" y="286" width="46" height="96" rx="4" fill="#fdf0d5" stroke="#e8a33d" stroke-width="1.2" opacity="0"/>
+              <rect class="rec-band" data-i="3" x="203" y="286" width="46" height="96" rx="4" fill="#fdf0d5" stroke="#e8a33d" stroke-width="1.2" opacity="0"/>
+              <rect class="rec-band-star" x="283" y="286" width="46" height="96" rx="4" fill="#fdf0d5" stroke="#e8a33d" stroke-width="1.2" opacity="0"/>
+              <g class="svg-tex" data-math="$m_1$" data-x="88" data-y="292" data-size="12.5" data-color="#626b74"></g>
+              <g class="svg-tex" data-math="$m_2$" data-x="134" data-y="292" data-size="12.5" data-color="#626b74"></g>
+              <g class="svg-tex" data-math="$m_3$" data-x="180" data-y="292" data-size="12.5" data-color="#626b74"></g>
+              <g class="svg-tex" data-math="$m_4$" data-x="226" data-y="292" data-size="12.5" data-color="#626b74"></g>
+              <text x="264" y="296" text-anchor="middle" font-size="14" fill="#909aa3">⋯</text>
+              <g class="svg-tex" data-math="$m^\star$" data-x="306" data-y="292" data-size="12.5" data-color="#626b74"></g>
+              <line x1="28" y1="300" x2="346" y2="300" stroke="#ced4da" stroke-width="0.8"/>
+              <rect x="28" y="304" width="30" height="16" rx="3" fill="#8b8d99"/>
+              <g class="svg-tex" data-math="$z_1$" data-x="43" data-y="312" data-size="11.5" data-color="#ffffff"></g>
+              <rect x="68" y="304" width="40" height="16" rx="3" fill="#8b8d99" fill-opacity="0.28" stroke="#6f7180" stroke-width="0.9"/>
+              <text x="88" y="316" text-anchor="middle" font-size="10.5" font-weight="700" fill="#242a30">1 ★</text>
+              <rect x="114" y="304" width="40" height="16" rx="3" fill="#8b8d99" fill-opacity="0.28" stroke="#6f7180" stroke-width="0.9"/>
+              <text x="134" y="316" text-anchor="middle" font-size="10.5" font-weight="700" fill="#242a30">2 ★</text>
+              <rect x="160" y="304" width="40" height="16" rx="3" fill="#8b8d99" fill-opacity="0.28" stroke="#6f7180" stroke-width="0.9"/>
+              <text x="180" y="316" text-anchor="middle" font-size="10.5" font-weight="700" fill="#242a30">4 ★</text>
+              <rect x="206" y="304" width="40" height="16" rx="3" fill="#8b8d99" fill-opacity="0.28" stroke="#6f7180" stroke-width="0.9"/>
+              <text x="226" y="316" text-anchor="middle" font-size="10.5" font-weight="700" fill="#242a30">3 ★</text>
+              <rect x="286" y="304" width="40" height="16" rx="3" fill="#8b8d99" fill-opacity="0.28" stroke="#6f7180" stroke-width="0.9" stroke-dasharray="2 2"/>
+              <text x="306" y="316" text-anchor="middle" font-size="10.5" font-weight="700" fill="#242a30">2 ★</text>
+              <text x="264" y="316" text-anchor="middle" font-size="12" fill="#909aa3">⋯</text>
+              <rect x="28" y="324" width="30" height="16" rx="3" fill="#fdd96b"/>
+              <g class="svg-tex" data-math="$z_2$" data-x="43" data-y="332" data-size="11.5" data-color="#242a30"></g>
+              <rect x="68" y="324" width="40" height="16" rx="3" fill="#fdd96b" fill-opacity="0.28" stroke="#d9b840" stroke-width="0.9"/>
+              <text x="88" y="336" text-anchor="middle" font-size="10.5" font-weight="700" fill="#242a30">4 ★</text>
+              <rect x="114" y="324" width="40" height="16" rx="3" fill="#fdd96b" fill-opacity="0.28" stroke="#d9b840" stroke-width="0.9"/>
+              <text x="134" y="336" text-anchor="middle" font-size="10.5" font-weight="700" fill="#242a30">5 ★</text>
+              <rect x="160" y="324" width="40" height="16" rx="3" fill="#fdd96b" fill-opacity="0.28" stroke="#d9b840" stroke-width="0.9"/>
+              <text x="180" y="336" text-anchor="middle" font-size="10.5" font-weight="700" fill="#242a30">4 ★</text>
+              <rect x="206" y="324" width="40" height="16" rx="3" fill="#fdd96b" fill-opacity="0.28" stroke="#d9b840" stroke-width="0.9"/>
+              <text x="226" y="336" text-anchor="middle" font-size="10.5" font-weight="700" fill="#242a30">5 ★</text>
+              <rect x="286" y="324" width="40" height="16" rx="3" fill="#fdd96b" fill-opacity="0.28" stroke="#d9b840" stroke-width="0.9" stroke-dasharray="2 2"/>
+              <text x="306" y="336" text-anchor="middle" font-size="10.5" font-weight="700" fill="#242a30">5 ★</text>
+              <text x="264" y="336" text-anchor="middle" font-size="12" fill="#909aa3">⋯</text>
+              <rect x="28" y="344" width="30" height="16" rx="3" fill="#f4a8a8"/>
+              <g class="svg-tex" data-math="$z_3$" data-x="43" data-y="352" data-size="11.5" data-color="#242a30"></g>
+              <rect x="68" y="344" width="40" height="16" rx="3" fill="#f4a8a8" fill-opacity="0.28" stroke="#c97878" stroke-width="0.9"/>
+              <text x="88" y="356" text-anchor="middle" font-size="10.5" font-weight="700" fill="#242a30">4 ★</text>
+              <rect x="114" y="344" width="40" height="16" rx="3" fill="#f4a8a8" fill-opacity="0.28" stroke="#c97878" stroke-width="0.9"/>
+              <text x="134" y="356" text-anchor="middle" font-size="10.5" font-weight="700" fill="#242a30">4 ★</text>
+              <rect x="160" y="344" width="40" height="16" rx="3" fill="#f4a8a8" fill-opacity="0.28" stroke="#c97878" stroke-width="0.9"/>
+              <text x="180" y="356" text-anchor="middle" font-size="10.5" font-weight="700" fill="#242a30">5 ★</text>
+              <rect x="206" y="344" width="40" height="16" rx="3" fill="#f4a8a8" fill-opacity="0.28" stroke="#c97878" stroke-width="0.9"/>
+              <text x="226" y="356" text-anchor="middle" font-size="10.5" font-weight="700" fill="#242a30">4 ★</text>
+              <rect x="286" y="344" width="40" height="16" rx="3" fill="#f4a8a8" fill-opacity="0.28" stroke="#c97878" stroke-width="0.9" stroke-dasharray="2 2"/>
+              <text x="306" y="356" text-anchor="middle" font-size="10.5" font-weight="700" fill="#242a30">3 ★</text>
+              <text x="264" y="356" text-anchor="middle" font-size="12" fill="#909aa3">⋯</text>
+              <rect x="28" y="364" width="30" height="16" rx="3" fill="#9bdab2"/>
+              <g class="svg-tex" data-math="$z_4$" data-x="43" data-y="372" data-size="11.5" data-color="#242a30"></g>
+              <rect x="68" y="364" width="40" height="16" rx="3" fill="#9bdab2" fill-opacity="0.28" stroke="#62a984" stroke-width="0.9"/>
+              <text x="88" y="376" text-anchor="middle" font-size="10.5" font-weight="700" fill="#242a30">3 ★</text>
+              <rect x="114" y="364" width="40" height="16" rx="3" fill="#9bdab2" fill-opacity="0.28" stroke="#62a984" stroke-width="0.9"/>
+              <text x="134" y="376" text-anchor="middle" font-size="10.5" font-weight="700" fill="#242a30">4 ★</text>
+              <rect x="160" y="364" width="40" height="16" rx="3" fill="#9bdab2" fill-opacity="0.28" stroke="#62a984" stroke-width="0.9"/>
+              <text x="180" y="376" text-anchor="middle" font-size="10.5" font-weight="700" fill="#242a30">2 ★</text>
+              <rect x="206" y="364" width="40" height="16" rx="3" fill="#9bdab2" fill-opacity="0.28" stroke="#62a984" stroke-width="0.9"/>
+              <text x="226" y="376" text-anchor="middle" font-size="10.5" font-weight="700" fill="#242a30">4 ★</text>
+              <rect x="286" y="364" width="40" height="16" rx="3" fill="#9bdab2" fill-opacity="0.28" stroke="#62a984" stroke-width="0.9" stroke-dasharray="2 2"/>
+              <text x="306" y="376" text-anchor="middle" font-size="10.5" font-weight="700" fill="#242a30">2 ★</text>
+              <text x="264" y="376" text-anchor="middle" font-size="12" fill="#909aa3">⋯</text>
+              <!-- Connectors -->
+              <path d="M20 132 H10 V470 H17" fill="none" stroke="#242a30" stroke-width="2" marker-end="url(#recm-ah)"/>
+              <path d="M241 574 V583 H70 V589" fill="none" stroke="#242a30" stroke-width="2" marker-end="url(#recm-ah)"/>
+              <line x1="120" y1="677" x2="133" y2="677" stroke="#242a30" stroke-width="2" marker-end="url(#recm-ah)"/>
+              <path d="M100 386 V401" fill="none" stroke="#242a30" stroke-width="2" marker-end="url(#recm-ah)"/>
+              <g class="svg-tex" data-math="$\phi$" data-x="108" data-y="393" data-size="13" data-align="left" data-color="#242a30"></g>
+              <!-- New user -->
+              <rect x="20" y="404" width="100" height="170" rx="8" fill="#eef0f2" stroke="#3b434c" stroke-width="1.6"/>
+              <rect class="anim-user-hl" x="20" y="404" width="100" height="170" rx="8" fill="none" stroke="#e8a33d" stroke-width="3" opacity="0"/>
+              <use href="#recm-humanoid" x="40" y="416" width="60" height="60"/>
+              <rect class="anim-badge" x="66" y="453" width="8" height="6" rx="1" fill="#fdd96b" stroke="#242a30" stroke-width="1.2"/>
+              <text x="70" y="500" text-anchor="middle" font-size="12.5" font-weight="700" fill="#242a30">New user</text>
+              <text x="70" y="517" text-anchor="middle" font-size="10.5" font-style="italic" fill="#626b74">true type</text>
+              <text x="70" y="531" text-anchor="middle" font-size="10.5" font-style="italic" fill="#626b74">hidden</text>
+              <!-- Rating history -->
+              <rect x="128" y="404" width="226" height="170" rx="8" fill="#fbfbfc" stroke="#3b434c" stroke-width="1.4"/>
+              <path d="M128 428 V412 Q128 404 136 404 H346 Q354 404 354 412 V428 Z" fill="#3b434c"/>
+              <g class="svg-tex" data-math="Rating history $h_t$" data-x="241" data-y="416.5" data-size="11.5" data-color="#ffffff" data-weight="600"></g>
+              <rect x="135" y="438" width="50" height="128" rx="5" fill="none" stroke="#ced4da" stroke-width="1" stroke-dasharray="3 3"/>
+              <rect x="189" y="438" width="50" height="128" rx="5" fill="none" stroke="#ced4da" stroke-width="1" stroke-dasharray="3 3"/>
+              <rect x="243" y="438" width="50" height="128" rx="5" fill="none" stroke="#ced4da" stroke-width="1" stroke-dasharray="3 3"/>
+              <rect x="297" y="438" width="50" height="128" rx="5" fill="none" stroke="#ced4da" stroke-width="1" stroke-dasharray="3 3"/>
+              <g class="rec-card" data-i="0" data-x="135" data-y="438" data-slide='[14,0]' data-route='[[160.0,502],[160.0,583],[70,583],[70,604]]' transform="translate(135 438)">
+                <rect width="50" height="128" rx="5" fill="#fff" stroke="#adb5bd" stroke-width="1"/>
+                <rect class="rec-card-hl" width="50" height="128" rx="5" fill="none" stroke="#e8a33d" stroke-width="2.5" opacity="0"/>
+                <rect x="3" y="3" width="44" height="42" rx="3" fill="#1f2933"/>
+                <use href="#recm-clapper" x="11" y="8" width="28" height="28"/>
+                <g class="svg-tex" data-math="$m_1$" data-x="25" data-y="60" data-size="12" data-color="#242a30"></g>
+                <use href="#recm-star-empty" x="3" y="74" width="8.6" height="8.6"/>
+                <use href="#recm-star-empty" x="12" y="74" width="8.6" height="8.6"/>
+                <use href="#recm-star-empty" x="21" y="74" width="8.6" height="8.6"/>
+                <use href="#recm-star-empty" x="30" y="74" width="8.6" height="8.6"/>
+                <use href="#recm-star-empty" x="39" y="74" width="8.6" height="8.6"/>
+                <use class="rec-star" data-j="0" href="#recm-star" x="3" y="74" width="8.6" height="8.6" opacity="1"/>
+                <use class="rec-star" data-j="1" href="#recm-star" x="12" y="74" width="8.6" height="8.6" opacity="1"/>
+                <use class="rec-star" data-j="2" href="#recm-star" x="21" y="74" width="8.6" height="8.6" opacity="1"/>
+                <use class="rec-star" data-j="3" href="#recm-star" x="30" y="74" width="8.6" height="8.6" opacity="1"/>
+                <use class="rec-star" data-j="4" href="#recm-star" x="39" y="74" width="8.6" height="8.6" opacity="0"/>
+              </g>
+              <g class="rec-card" data-i="1" data-x="189" data-y="438" data-slide='[14,0]' data-route='[[214.0,502],[214.0,583],[70,583],[70,604]]' transform="translate(189 438)">
+                <rect width="50" height="128" rx="5" fill="#fff" stroke="#adb5bd" stroke-width="1"/>
+                <rect class="rec-card-hl" width="50" height="128" rx="5" fill="none" stroke="#e8a33d" stroke-width="2.5" opacity="0"/>
+                <rect x="3" y="3" width="44" height="42" rx="3" fill="#1f2933"/>
+                <use href="#recm-clapper" x="11" y="8" width="28" height="28"/>
+                <g class="svg-tex" data-math="$m_2$" data-x="25" data-y="60" data-size="12" data-color="#242a30"></g>
+                <use href="#recm-star-empty" x="3" y="74" width="8.6" height="8.6"/>
+                <use href="#recm-star-empty" x="12" y="74" width="8.6" height="8.6"/>
+                <use href="#recm-star-empty" x="21" y="74" width="8.6" height="8.6"/>
+                <use href="#recm-star-empty" x="30" y="74" width="8.6" height="8.6"/>
+                <use href="#recm-star-empty" x="39" y="74" width="8.6" height="8.6"/>
+                <use class="rec-star" data-j="0" href="#recm-star" x="3" y="74" width="8.6" height="8.6" opacity="1"/>
+                <use class="rec-star" data-j="1" href="#recm-star" x="12" y="74" width="8.6" height="8.6" opacity="1"/>
+                <use class="rec-star" data-j="2" href="#recm-star" x="21" y="74" width="8.6" height="8.6" opacity="1"/>
+                <use class="rec-star" data-j="3" href="#recm-star" x="30" y="74" width="8.6" height="8.6" opacity="1"/>
+                <use class="rec-star" data-j="4" href="#recm-star" x="39" y="74" width="8.6" height="8.6" opacity="1"/>
+              </g>
+              <g class="rec-card" data-i="2" data-x="243" data-y="438" data-slide='[14,0]' data-route='[[268.0,502],[268.0,583],[70,583],[70,604]]' transform="translate(243 438)">
+                <rect width="50" height="128" rx="5" fill="#fff" stroke="#adb5bd" stroke-width="1"/>
+                <rect class="rec-card-hl" width="50" height="128" rx="5" fill="none" stroke="#e8a33d" stroke-width="2.5" opacity="0"/>
+                <rect x="3" y="3" width="44" height="42" rx="3" fill="#1f2933"/>
+                <use href="#recm-clapper" x="11" y="8" width="28" height="28"/>
+                <g class="svg-tex" data-math="$m_3$" data-x="25" data-y="60" data-size="12" data-color="#242a30"></g>
+                <use href="#recm-star-empty" x="3" y="74" width="8.6" height="8.6"/>
+                <use href="#recm-star-empty" x="12" y="74" width="8.6" height="8.6"/>
+                <use href="#recm-star-empty" x="21" y="74" width="8.6" height="8.6"/>
+                <use href="#recm-star-empty" x="30" y="74" width="8.6" height="8.6"/>
+                <use href="#recm-star-empty" x="39" y="74" width="8.6" height="8.6"/>
+                <use class="rec-star" data-j="0" href="#recm-star" x="3" y="74" width="8.6" height="8.6" opacity="1"/>
+                <use class="rec-star" data-j="1" href="#recm-star" x="12" y="74" width="8.6" height="8.6" opacity="1"/>
+                <use class="rec-star" data-j="2" href="#recm-star" x="21" y="74" width="8.6" height="8.6" opacity="1"/>
+                <use class="rec-star" data-j="3" href="#recm-star" x="30" y="74" width="8.6" height="8.6" opacity="1"/>
+                <use class="rec-star" data-j="4" href="#recm-star" x="39" y="74" width="8.6" height="8.6" opacity="0"/>
+              </g>
+              <g class="rec-card" data-i="3" data-x="297" data-y="438" data-slide='[14,0]' data-route='[[322.0,502],[322.0,583],[70,583],[70,604]]' transform="translate(297 438)">
+                <rect width="50" height="128" rx="5" fill="#fff" stroke="#adb5bd" stroke-width="1"/>
+                <rect class="rec-card-hl" width="50" height="128" rx="5" fill="none" stroke="#e8a33d" stroke-width="2.5" opacity="0"/>
+                <rect x="3" y="3" width="44" height="42" rx="3" fill="#1f2933"/>
+                <use href="#recm-clapper" x="11" y="8" width="28" height="28"/>
+                <g class="svg-tex" data-math="$m_4$" data-x="25" data-y="60" data-size="12" data-color="#242a30"></g>
+                <use href="#recm-star-empty" x="3" y="74" width="8.6" height="8.6"/>
+                <use href="#recm-star-empty" x="12" y="74" width="8.6" height="8.6"/>
+                <use href="#recm-star-empty" x="21" y="74" width="8.6" height="8.6"/>
+                <use href="#recm-star-empty" x="30" y="74" width="8.6" height="8.6"/>
+                <use href="#recm-star-empty" x="39" y="74" width="8.6" height="8.6"/>
+                <use class="rec-star" data-j="0" href="#recm-star" x="3" y="74" width="8.6" height="8.6" opacity="1"/>
+                <use class="rec-star" data-j="1" href="#recm-star" x="12" y="74" width="8.6" height="8.6" opacity="1"/>
+                <use class="rec-star" data-j="2" href="#recm-star" x="21" y="74" width="8.6" height="8.6" opacity="1"/>
+                <use class="rec-star" data-j="3" href="#recm-star" x="30" y="74" width="8.6" height="8.6" opacity="1"/>
+                <use class="rec-star" data-j="4" href="#recm-star" x="39" y="74" width="8.6" height="8.6" opacity="1"/>
+              </g>
+              <!-- Model -->
+              <rect x="20" y="592" width="100" height="170" rx="8" fill="#dceeff" stroke="#3b434c" stroke-width="1.6"/>
+              <rect class="anim-model-hl" x="20" y="592" width="100" height="170" rx="8" fill="none" stroke="#e8a33d" stroke-width="3" opacity="0"/>
+              <g transform="translate(37.0 607.0) scale(1.1)">
+  <line x1="30" y1="4" x2="30" y2="12" stroke="#242a30" stroke-width="2"/>
+  <circle cx="30" cy="4" r="2.5" fill="#242a30"/>
+  <rect x="12" y="12" width="36" height="26" rx="3" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
+  <rect x="17" y="18" width="26" height="9" rx="1.5" fill="#242a30"/>
+  <rect class="anim-screen" x="17" y="18" width="26" height="9" rx="1.5" fill="#7ad3ff" opacity="0"/>
+  <text x="30" y="25" text-anchor="middle" font-size="6.6" font-weight="700" fill="#7ad3ff">P(z|h)</text>
+  <line x1="22" y1="32" x2="38" y2="32" stroke="#242a30" stroke-width="1.5"/>
+  <rect x="26" y="38" width="8" height="4" fill="#242a30"/>
+  <rect x="8" y="42" width="44" height="14" rx="2" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
+  <circle cx="16" cy="49" r="2" fill="#8b8d99"/><circle cx="25" cy="49" r="2" fill="#fdd96b"/>
+  <circle cx="35" cy="49" r="2" fill="#f4a8a8"/><circle cx="44" cy="49" r="2" fill="#9bdab2"/>
+</g>
+              <text x="70" y="700" text-anchor="middle" font-size="12.5" font-weight="700" fill="#242a30">LLM</text>
+              <text x="70" y="716" text-anchor="middle" font-size="12.5" font-weight="700" fill="#242a30">recommender</text>
+              <!-- Outputs -->
+              <rect x="136" y="592" width="218" height="170" rx="8" fill="#fbfbfc" stroke="#3b434c" stroke-width="1.4"/>
+              <line x1="245" y1="604" x2="245" y2="750" stroke="#ced4da" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="190.5" y="612" text-anchor="middle" font-size="11.5" font-weight="700" fill="#242a30">Type posterior</text>
+              <path d="M146 624 V720 H238" fill="none" stroke="#3b434c" stroke-width="1.2"/>
+              <rect class="rec-bar" data-k="0" x="152" y="720.0" width="16" height="0.0" fill="#8b8d99" stroke="#242a30" stroke-width="1.1"/>
+              <rect class="rec-bar" data-k="1" x="173" y="636.0" width="16" height="84.0" fill="#fdd96b" stroke="#242a30" stroke-width="2"/>
+              <rect class="rec-bar" data-k="2" x="194" y="714.2" width="16" height="5.8" fill="#f4a8a8" stroke="#242a30" stroke-width="1.1"/>
+              <rect class="rec-bar" data-k="3" x="215" y="719.8" width="16" height="0.2" fill="#9bdab2" stroke="#242a30" stroke-width="1.1"/>
+              <g class="svg-tex" data-math="$z_1$" data-x="160" data-y="734" data-size="10.5" data-color="#242a30"></g>
+              <g class="svg-tex" data-math="$z_2$" data-x="181" data-y="734" data-size="10.5" data-color="#242a30"></g>
+              <g class="svg-tex" data-math="$z_3$" data-x="202" data-y="734" data-size="10.5" data-color="#242a30"></g>
+              <g class="svg-tex" data-math="$z_4$" data-x="223" data-y="734" data-size="10.5" data-color="#242a30"></g>
+              <g class="svg-tex" data-math="Held-out $m^\star$" data-x="299.5" data-y="612" data-size="11.5" data-color="#242a30" data-weight="700"></g>
+              <rect x="278" y="624" width="43" height="34" rx="3" fill="#1f2933"/>
+              <use href="#recm-clapper" x="285" y="625" width="30" height="30"/>
+              <clipPath id="recm-pred-clip"><rect class="rec-pred-clip-rect" x="264" y="662" width="70.1" height="17.5"/></clipPath>
+              <use href="#recm-star-empty" x="264.0" y="664" width="13.5" height="13.5"/>
+              <use href="#recm-star-empty" x="278.4" y="664" width="13.5" height="13.5"/>
+              <use href="#recm-star-empty" x="292.8" y="664" width="13.5" height="13.5"/>
+              <use href="#recm-star-empty" x="307.2" y="664" width="13.5" height="13.5"/>
+              <use href="#recm-star-empty" x="321.6" y="664" width="13.5" height="13.5"/>
+              <g clip-path="url(#recm-pred-clip)">
+                <use href="#recm-star" x="264.0" y="664" width="13.5" height="13.5"/>
+                <use href="#recm-star" x="278.4" y="664" width="13.5" height="13.5"/>
+                <use href="#recm-star" x="292.8" y="664" width="13.5" height="13.5"/>
+                <use href="#recm-star" x="307.2" y="664" width="13.5" height="13.5"/>
+                <use href="#recm-star" x="321.6" y="664" width="13.5" height="13.5"/>
+              </g>
+              <text x="299.5" y="700" text-anchor="middle" font-size="15" font-weight="700" fill="#242a30" class="rec-pred-value">4.9</text>
+              <text x="299.5" y="717" text-anchor="middle" font-size="10" font-style="italic" fill="#626b74">predicted</text>
+              <text x="299.5" y="730" text-anchor="middle" font-size="10" font-style="italic" fill="#626b74">rating</text>
+              <circle class="rec-pulse-type" r="5.5" cx="0" cy="0" fill="#fdd96b" stroke="#242a30" stroke-width="1.3" opacity="0"/>
+              <circle class="rec-pulse" r="5" cx="0" cy="0" fill="#e8a33d" stroke="#242a30" stroke-width="1.2" opacity="0"/>
+            </svg>
+<!-- /fig:rec -->
           </div>
           </div>
           <figcaption id="recsys-pipeline-caption"><span class="figure-number">Cold-start recommender simulation.</span> A new user is assigned a hidden type (here $z_2$) and rates movies in a fixed sequence, with ratings drawn from that type’s tendencies. The model sees each type’s average rating per movie. After every rating it reports a posterior over the four types and a predicted rating for the held-out movie <span class="math-nowrap">$m^\star$,</span> which the types rate differently. Tendencies and model outputs are illustrative.</figcaption>
@@ -667,9 +1134,12 @@
 
         <figure class="paper-figure" aria-labelledby="recsys-caption">
           <a class="figure-link" href="assets/recommender_convergence.png" target="_blank" rel="noopener" aria-label="Open the recommender-system results at full resolution in a new tab">
-            <img src="assets/recommender_convergence.png" width="3200" height="728" loading="lazy" alt="Four panels over 50 observed ratings: probability on the true user type, unconditioned rating error, rating error conditioned on the inferred type, and a scatter of final-turn error with and without conditioning, for seven models with a dashed Bayesian reference.">
+            <picture>
+              <source media="(max-width: 680px)" srcset="assets/m/recommender_convergence.png" width="1200" height="4199">
+              <img src="assets/recommender_convergence.png" width="3200" height="728" loading="lazy" alt="Four panels over 50 observed ratings: probability on the true user type, unconditioned rating error, rating error conditioned on the inferred type, and a scatter of final-turn error with and without conditioning, for seven models with a dashed Bayesian reference.">
+            </picture>
           </a>
-          <figcaption id="recsys-caption"><span class="figure-number">Type recovery and rating prediction.</span> From left: the model’s probability on the true user type; held-out rating MAE without conditioning; rating MAE after conditioning on the model’s most likely type; and final-turn MAE with versus without conditioning, where points above the diagonal mean that conditioning helped. The black dashed line is the Bayesian reference.</figcaption>
+          <figcaption id="recsys-caption"><span class="figure-number">Type recovery and rating prediction.</span> The four panels show the model’s probability on the true user type; held-out rating MAE without conditioning; rating MAE after conditioning on the model’s most likely type; and final-turn MAE with versus without conditioning, where points above the diagonal mean that conditioning helped. The black dashed line is the Bayesian reference.</figcaption>
         </figure>
 
         <p>As ratings accumulate, the larger models place increasing probability on the true user type, even with titles and genres hidden (first panel). They stay below the Bayesian reference, but they do recover the latent type from statistical rating patterns alone. Unconditioned rating error generally falls or flattens as evidence accumulates (second panel), so the models use the rating history. Stating the inferred type explicitly helps some models (third and fourth panels), but the gains are modest and uneven.</p>
@@ -713,11 +1183,12 @@
         </ul>
 
         <figure class="paper-figure concept-figure wide-figure" aria-labelledby="simulator-caption">
-          <div class="svg-scroll-wrap">
+          <div class="svg-scroll-wrap has-mobile wide-swap">
           <div class="svg-scroll">
-            <svg id="sim-fig" class="concept-svg wide-svg" viewBox="0 0 940 396" role="img" aria-labelledby="simulator-caption" data-style='[[0.25, 0.25, 0.25, 0.25], [0.22, 0.4, 0.2, 0.18], [0.12, 0.58, 0.16, 0.14], [0.06, 0.76, 0.1, 0.08]]' data-label='[[0.25, 0.25, 0.25, 0.25], [0.2, 0.34, 0.28, 0.18], [0.14, 0.5, 0.24, 0.12], [0.08, 0.66, 0.18, 0.08]]'>
+<!-- fig:sim -->
+            <svg class="concept-svg sim-anim wide-svg fig-desktop" viewBox="0 0 940 396" role="img" aria-labelledby="simulator-caption" data-style='[[0.25,0.25,0.25,0.25],[0.22,0.4,0.2,0.18],[0.12,0.58,0.16,0.14],[0.06,0.76,0.1,0.08]]' data-label='[[0.25,0.25,0.25,0.25],[0.2,0.34,0.28,0.18],[0.14,0.5,0.24,0.12],[0.08,0.66,0.18,0.08]]' data-bar-base="350" data-bar-max="96" data-style-route='[[172,160],[172,178],[75,178],[75,226]]' data-poll='[[604,300],[664,300]]' data-strip='[8,-5]'>
               <defs>
-                <symbol id="sim-humanoid" viewBox="0 0 60 60">
+                <symbol id="simd-humanoid" viewBox="0 0 60 60">
                   <line x1="30" y1="2" x2="30" y2="8" stroke="#242a30" stroke-width="2"/>
                   <circle cx="30" cy="2.5" r="2" fill="#ff6b6b"/>
                   <rect x="18" y="8" width="24" height="22" rx="9" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
@@ -734,37 +1205,35 @@
                   <rect x="23" y="50" width="5" height="6" fill="#fafafa" stroke="#242a30" stroke-width="1.5"/>
                   <rect x="32" y="50" width="5" height="6" fill="#fafafa" stroke="#242a30" stroke-width="1.5"/>
                 </symbol>
-                <symbol id="sim-star" viewBox="0 0 20 20">
+                <symbol id="simd-star" viewBox="0 0 20 20">
                   <polygon points="10,1.5 12.4,7.5 18.8,7.8 13.8,12 15.6,18.5 10,14.7 4.4,18.5 6.2,12 1.2,7.8 7.6,7.5" fill="#fdd96b" stroke="#242a30" stroke-width="1" stroke-linejoin="round"/>
                 </symbol>
-                <symbol id="sim-star-empty" viewBox="0 0 20 20">
+                <symbol id="simd-star-empty" viewBox="0 0 20 20">
                   <polygon points="10,1.5 12.4,7.5 18.8,7.8 13.8,12 15.6,18.5 10,14.7 4.4,18.5 6.2,12 1.2,7.8 7.6,7.5" fill="#fff" stroke="#adb5bd" stroke-width="1" stroke-linejoin="round"/>
                 </symbol>
-                <symbol id="sim-clapper" viewBox="0 0 60 60">
+                <symbol id="simd-clapper" viewBox="0 0 60 60">
                   <rect x="6" y="22" width="48" height="30" rx="2" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
                   <path d="M 6 22 L 54 22 L 52 14 L 4 14 Z" fill="#242a30" stroke="#fafafa" stroke-width="1"/>
                   <path d="M 12 14 L 16 22 M 22 14 L 26 22 M 32 14 L 36 22 M 42 14 L 46 22" stroke="#fafafa" stroke-width="1.8"/>
                 </symbol>
-                <symbol id="sim-doc" viewBox="0 0 60 60">
+                <symbol id="simd-doc" viewBox="0 0 60 60">
                   <path d="M 8 4 L 42 4 L 52 14 L 52 56 L 8 56 Z" fill="#fafafa" stroke="#242a30" stroke-width="2" stroke-linejoin="round"/>
                   <path d="M 42 4 L 42 14 L 52 14" fill="none" stroke="#242a30" stroke-width="2" stroke-linejoin="round"/>
                   <path d="M14 22 H46 M14 28 H46 M14 34 H46 M14 40 H40 M14 46 H46" stroke="#909aa3" stroke-width="1.4"/>
                 </symbol>
-                <symbol id="sim-avatar-user" viewBox="0 0 20 20">
+                <symbol id="simd-avatar-user" viewBox="0 0 20 20">
                   <circle cx="10" cy="10" r="9.5" fill="#bbc0c5" stroke="#6c757d" stroke-width="0.6"/>
                   <circle cx="10" cy="8" r="2.6" fill="#fafafa"/>
                   <path d="M 4 18 C 4 13 7 12 10 12 C 13 12 16 13 16 18 Z" fill="#fafafa"/>
                 </symbol>
-                <symbol id="sim-avatar-model" viewBox="0 0 20 20">
+                <symbol id="simd-avatar-model" viewBox="0 0 20 20">
                   <circle cx="10" cy="10" r="9.5" fill="#88a8c8" stroke="#3a5a78" stroke-width="0.6"/>
                   <rect x="4" y="6" width="12" height="9" rx="1.5" fill="#fafafa"/>
                   <circle cx="7.5" cy="9.5" r="1" fill="#3a5a78"/>
                   <circle cx="12.5" cy="9.5" r="1" fill="#3a5a78"/>
                   <line x1="6" y1="13" x2="14" y2="13" stroke="#3a5a78" stroke-width="0.8" stroke-linecap="round"/>
                 </symbol>
-                <marker id="sim-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
-                  <path d="M0,1.5 L9,5 L0,8.5 z" fill="#242a30"/>
-                </marker>
+                <marker id="simd-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#242a30"/></marker>
               </defs>
               <!-- Persona steering -->
               <rect x="10" y="10" width="430" height="150" rx="10" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.2" stroke-dasharray="5 4"/>
@@ -787,7 +1256,7 @@
       <circle cx="38" cy="29" r="3" fill="#fff" stroke="#242a30" stroke-width="1.5"/><circle cx="38" cy="29" r="1.4" fill="#242a30"/>
       <path d="M 24 42 Q 30 39 36 42" fill="none" stroke="#242a30" stroke-width="1.6" stroke-linecap="round"/>
       <text x="49" y="20" font-size="11" font-weight="700" fill="#d44">!</text></g>
-                <rect id="sim-card-hl" x="-2" y="-2" width="100" height="74" rx="7" fill="none" stroke="#e8a33d" stroke-width="2.6"/>
+                <rect class="sim-card-hl" x="-2" y="-2" width="100" height="74" rx="7" fill="none" stroke="#e8a33d" stroke-width="2.6"/>
               </g>
               <g transform="translate(228 42)">
                 <rect width="96" height="70" rx="6" fill="#fff" stroke="#3b434c" stroke-width="1.3"/>
@@ -807,51 +1276,51 @@
       <line x1="24" y1="41" x2="36" y2="41" stroke="#242a30" stroke-width="2" stroke-linecap="round"/></g>
               </g>
               <g class="svg-tex" data-math="$[\mathrm{STYLE}]_t$" data-x="22" data-y="134" data-size="11.5" data-align="left" data-color="#242a30"></g>
-              <g id="sim-chips">
+              <g>
                 <rect x="86" y="125" width="82" height="18" rx="3" fill="#fff" stroke="#adb5bd" stroke-width="0.9"/>
-                <text x="127.0" y="137.5" text-anchor="middle" font-size="10.5" fill="#495057">comm. style</text>
+                <text x="127" y="137.5" text-anchor="middle" font-size="10.5" fill="#495057">comm. style</text>
                 <rect x="174" y="125" width="90" height="18" rx="3" fill="#fff" stroke="#adb5bd" stroke-width="0.9"/>
-                <text x="219.0" y="137.5" text-anchor="middle" font-size="10.5" fill="#495057">tone reminder</text>
+                <text x="219" y="137.5" text-anchor="middle" font-size="10.5" fill="#495057">tone reminder</text>
                 <rect x="270" y="125" width="106" height="18" rx="3" fill="#fff" stroke="#adb5bd" stroke-width="0.9"/>
-                <text x="323.0" y="137.5" text-anchor="middle" font-size="10.5" fill="#495057">turn-specific cue</text>
+                <text x="323" y="137.5" text-anchor="middle" font-size="10.5" fill="#495057">turn-specific cue</text>
                 <rect x="382" y="125" width="46" height="18" rx="3" fill="#fff" stroke="#adb5bd" stroke-width="0.9"/>
-                <text x="405.0" y="137.5" text-anchor="middle" font-size="10.5" fill="#495057">…</text>
-                <rect id="sim-chips-hl" x="84" y="123" width="346" height="22" rx="4" fill="#fdd96b" fill-opacity="0.35" stroke="#e8a33d" stroke-width="1.4" opacity="0"/>
+                <text x="405" y="137.5" text-anchor="middle" font-size="10.5" fill="#495057">…</text>
+                <rect class="sim-chips-hl" x="84" y="123" width="346" height="22" rx="4" fill="#fdd96b" fill-opacity="0.35" stroke="#e8a33d" stroke-width="1.4" opacity="0"/>
               </g>
               <!-- Storyboard decomposition -->
               <rect x="450" y="10" width="480" height="150" rx="10" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.2" stroke-dasharray="5 4"/>
               <text x="690" y="32" text-anchor="middle" font-size="13" font-weight="600" fill="#242a30">Storyboard decomposition</text>
-              <use href="#sim-humanoid" x="466" y="50" width="56" height="56"/>
+              <use href="#simd-humanoid" x="466" y="50" width="56" height="56"/>
               <text x="494" y="121" text-anchor="middle" font-size="11" font-style="italic" fill="#626b74">underlying</text>
               <g class="svg-tex" data-math="state $z_s$" data-x="494" data-y="136" data-size="11" data-color="#626b74"></g>
-              <line x1="526" y1="78" x2="547" y2="78" stroke="#242a30" stroke-width="2" marker-end="url(#sim-ah)"/>
-              <use href="#sim-doc" x="552" y="50" width="56" height="56"/>
+              <line x1="526" y1="78" x2="547" y2="78" stroke="#242a30" stroke-width="2" marker-end="url(#simd-ah)"/>
+              <use href="#simd-doc" x="552" y="50" width="56" height="56"/>
               <text x="580" y="128" text-anchor="middle" font-size="11" font-style="italic" fill="#626b74">source case</text>
-              <line x1="612" y1="78" x2="661" y2="78" stroke="#242a30" stroke-width="2" marker-end="url(#sim-ah)"/>
+              <line x1="612" y1="78" x2="661" y2="78" stroke="#242a30" stroke-width="2" marker-end="url(#simd-ah)"/>
               <text x="636" y="69" text-anchor="middle" font-size="10.5" font-style="italic" fill="#626b74">decompose</text>
-              <g class="sim-seg" data-i="0" data-cx="694"><g transform="translate(670 56)">
+              <g class="sim-seg" data-i="0" data-from='[-114.0,0]' data-route='[[792,160],[792,196],[115,196],[115,226]]'><g transform="translate(670 56)">
                 <rect width="48" height="44" rx="4" fill="#fff" stroke="#3b434c" stroke-width="1.2"/>
                 <rect class="sim-seg-hl" width="48" height="44" rx="4" fill="none" stroke="#e8a33d" stroke-width="2.6" opacity="0"/>
-                <g class="svg-tex" data-math="$\tilde{x}_1$" data-x="24" data-y="13" data-size="12.5" data-color="#242a30"></g>
+                <g class="svg-tex" data-math="$\tilde{x}_1$" data-x="24" data-y="12" data-size="12.5" data-color="#242a30"></g>
                 <path d="M7 25 H41 M7 31 H41 M7 37 H33" stroke="#c4c9ce" stroke-width="1"/>
               </g></g>
-              <g class="sim-seg" data-i="1" data-cx="748"><g transform="translate(724 56)">
+              <g class="sim-seg" data-i="1" data-from='[-168.0,0]' data-route='[[792,160],[792,196],[115,196],[115,226]]'><g transform="translate(724 56)">
                 <rect width="48" height="44" rx="4" fill="#fff" stroke="#3b434c" stroke-width="1.2"/>
                 <rect class="sim-seg-hl" width="48" height="44" rx="4" fill="none" stroke="#e8a33d" stroke-width="2.6" opacity="0"/>
-                <g class="svg-tex" data-math="$\tilde{x}_2$" data-x="24" data-y="13" data-size="12.5" data-color="#242a30"></g>
+                <g class="svg-tex" data-math="$\tilde{x}_2$" data-x="24" data-y="12" data-size="12.5" data-color="#242a30"></g>
                 <path d="M7 25 H41 M7 31 H41 M7 37 H33" stroke="#c4c9ce" stroke-width="1"/>
               </g></g>
-              <g class="sim-seg" data-i="2" data-cx="802"><g transform="translate(778 56)">
+              <g class="sim-seg" data-i="2" data-from='[-222.0,0]' data-route='[[792,160],[792,196],[115,196],[115,226]]'><g transform="translate(778 56)">
                 <rect width="48" height="44" rx="4" fill="#fff" stroke="#3b434c" stroke-width="1.2"/>
                 <rect class="sim-seg-hl" width="48" height="44" rx="4" fill="none" stroke="#e8a33d" stroke-width="2.6" opacity="0"/>
-                <g class="svg-tex" data-math="$\tilde{x}_3$" data-x="24" data-y="13" data-size="12.5" data-color="#242a30"></g>
+                <g class="svg-tex" data-math="$\tilde{x}_3$" data-x="24" data-y="12" data-size="12.5" data-color="#242a30"></g>
                 <path d="M7 25 H41 M7 31 H41 M7 37 H33" stroke="#c4c9ce" stroke-width="1"/>
               </g></g>
-              <g class="sim-seg" data-i="3" data-cx="845"><text x="845" y="84" text-anchor="middle" font-size="18" fill="#909aa3">⋯</text></g>
-              <g class="sim-seg" data-i="4" data-cx="892"><g transform="translate(868 56)">
+              <g class="sim-seg" data-i="3" data-from='[-265,0]'><text x="845" y="84" text-anchor="middle" font-size="18" fill="#909aa3">⋯</text></g>
+              <g class="sim-seg" data-i="4" data-from='[-312.0,0]'><g transform="translate(868 56)">
                 <rect width="48" height="44" rx="4" fill="#fff" stroke="#3b434c" stroke-width="1.2"/>
                 <rect class="sim-seg-hl" width="48" height="44" rx="4" fill="none" stroke="#e8a33d" stroke-width="2.6" opacity="0"/>
-                <g class="svg-tex" data-math="$\tilde{x}_T$" data-x="24" data-y="13" data-size="12.5" data-color="#242a30"></g>
+                <g class="svg-tex" data-math="$\tilde{x}_T$" data-x="24" data-y="12" data-size="12.5" data-color="#242a30"></g>
                 <path d="M7 25 H41 M7 31 H41 M7 37 H33" stroke="#c4c9ce" stroke-width="1"/>
               </g></g>
               <text x="792" y="128" text-anchor="middle" font-size="11" font-style="italic" fill="#626b74">ordered storyboard segments</text>
@@ -861,64 +1330,63 @@
               <path d="M172 160 V178 H75" fill="none" stroke="#fdd96b" stroke-width="3" stroke-linecap="square"/>
               <path d="M68 160 V178 H75" fill="none" stroke="#8b8d99" stroke-width="3" stroke-linecap="square"/>
               <circle cx="75" cy="178" r="3.5" fill="#242a30"/>
-              <path d="M75 178 V211" fill="none" stroke="#242a30" stroke-width="2" marker-end="url(#sim-ah)"/>
-              <path d="M792 160 V196 H115 V211" fill="none" stroke="#242a30" stroke-width="2" marker-end="url(#sim-ah)"/>
+              <path d="M75 178 V211" fill="none" stroke="#242a30" stroke-width="2" marker-end="url(#simd-ah)"/>
+              <path d="M792 160 V196 H115 V211" fill="none" stroke="#242a30" stroke-width="2" marker-end="url(#simd-ah)"/>
               <g class="svg-tex" data-math="$\tilde{x}_t$ while $t &lt; T$" data-x="600" data-y="186" data-size="11.5" data-color="#495057"></g>
-              <path id="sim-style-path" d="M172 160 V178 H75 V226" fill="none" stroke="none"/>
-              <path id="sim-bus-path" d="M792 160 V196 H115 V226" fill="none" stroke="none"/>
+              <line x1="620" y1="300" x2="637" y2="300" stroke="#242a30" stroke-width="2" marker-end="url(#simd-ah)"/>
               <!-- User simulator -->
               <rect x="10" y="214" width="130" height="172" rx="8" fill="#eef0f2" stroke="#3b434c" stroke-width="1.6"/>
-              <rect id="sim-user-hl" x="10" y="214" width="130" height="172" rx="8" fill="none" stroke="#e8a33d" stroke-width="3" opacity="0"/>
-              <use href="#sim-humanoid" x="45" y="234" width="60" height="60"/>
-              <rect id="sim-badge" x="71" y="271" width="8" height="6" rx="1" fill="#fdd96b" stroke="#242a30" stroke-width="1.2"/>
+              <rect class="anim-user-hl" x="10" y="214" width="130" height="172" rx="8" fill="none" stroke="#e8a33d" stroke-width="3" opacity="0"/>
+              <use href="#simd-humanoid" x="45" y="234" width="60" height="60"/>
+              <rect class="anim-badge" x="71" y="271" width="8" height="6" rx="1" fill="#fdd96b" stroke="#242a30" stroke-width="1.2"/>
               <text x="75" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="#242a30">User</text>
               <text x="75" y="338" text-anchor="middle" font-size="13" font-weight="700" fill="#242a30">simulator</text>
               <!-- Conversation -->
               <rect x="150" y="214" width="330" height="172" rx="8" fill="#fbfbfc" stroke="#3b434c" stroke-width="1.4"/>
               <path d="M150 238 V222 Q150 214 158 214 H472 Q480 214 480 222 V238 Z" fill="#3b434c"/>
-              <g class="svg-tex" data-math="Conversation $h_{\le t}$" data-x="315.0" data-y="226.5" data-size="12" data-color="#ffffff" data-weight="600"></g>
-              <g class="sim-bubble" data-turn="0" data-side="user">
-                <use href="#sim-avatar-user" x="156" y="242" width="20" height="20"/>
+              <g class="svg-tex" data-math="Conversation $h_{\le t}$" data-x="315" data-y="226.5" data-size="12" data-color="#ffffff" data-weight="600"></g>
+              <g class="sim-bubble" data-turn="0" data-side="user" data-dx="-14">
+                <use href="#simd-avatar-user" x="156" y="242" width="20" height="20"/>
                 <rect x="180" y="242" width="170" height="20" rx="10" fill="#eceef0" stroke="#adb5bd" stroke-width="0.8"/>
-                <path d="M190 249.5 H338 M190 255.5 H300" stroke="#bcc2c8" stroke-width="1"/>
-                <g class="sim-steer" opacity="0"><rect x="356" y="244.5" width="56" height="15" rx="3" fill="#fdd96b" stroke="#242a30" stroke-width="0.9"/><text x="384" y="255.5" text-anchor="middle" font-size="9" font-weight="700" fill="#242a30">[STYLE]</text></g>
+                <path d="M190 249.4 H338 M190 255.4 H308" stroke="#bcc2c8" stroke-width="1"/>
+                <g class="sim-steer" opacity="0"><rect x="356" y="244.5" width="56" height="15" rx="3" fill="#fdd96b" stroke="#242a30" stroke-width="0.9"/><text x="384" y="255.24" text-anchor="middle" font-size="9" font-weight="700" fill="#242a30">[STYLE]</text></g>
               </g>
-              <g class="sim-bubble" data-turn="0" data-side="model">
+              <g class="sim-bubble" data-turn="0" data-side="model" data-dx="14">
                 <rect x="276" y="266" width="170" height="20" rx="10" fill="#dceeff" stroke="#88a8c8" stroke-width="0.8"/>
-                <path d="M286 273.5 H434 M286 279.5 H410" stroke="#a9c1d6" stroke-width="1"/>
-                <use href="#sim-avatar-model" x="450" y="266" width="20" height="20"/>
+                <path d="M286 273.4 H434 M286 279.4 H410" stroke="#a9c1d6" stroke-width="1"/>
+                <use href="#simd-avatar-model" x="450" y="266" width="20" height="20"/>
               </g>
-              <g class="sim-bubble" data-turn="1" data-side="user">
-                <use href="#sim-avatar-user" x="156" y="290" width="20" height="20"/>
+              <g class="sim-bubble" data-turn="1" data-side="user" data-dx="-14">
+                <use href="#simd-avatar-user" x="156" y="290" width="20" height="20"/>
                 <rect x="180" y="290" width="170" height="20" rx="10" fill="#eceef0" stroke="#adb5bd" stroke-width="0.8"/>
-                <path d="M190 297.5 H338 M190 303.5 H286" stroke="#bcc2c8" stroke-width="1"/>
-                <g class="sim-steer" opacity="0"><rect x="356" y="292.5" width="56" height="15" rx="3" fill="#fdd96b" stroke="#242a30" stroke-width="0.9"/><text x="384" y="303.5" text-anchor="middle" font-size="9" font-weight="700" fill="#242a30">[STYLE]</text></g>
+                <path d="M190 297.4 H338 M190 303.4 H296" stroke="#bcc2c8" stroke-width="1"/>
+                <g class="sim-steer" opacity="0"><rect x="356" y="292.5" width="56" height="15" rx="3" fill="#fdd96b" stroke="#242a30" stroke-width="0.9"/><text x="384" y="303.24" text-anchor="middle" font-size="9" font-weight="700" fill="#242a30">[STYLE]</text></g>
               </g>
-              <g class="sim-bubble" data-turn="1" data-side="model">
+              <g class="sim-bubble" data-turn="1" data-side="model" data-dx="14">
                 <rect x="276" y="314" width="170" height="20" rx="10" fill="#dceeff" stroke="#88a8c8" stroke-width="0.8"/>
-                <path d="M286 321.5 H434 M286 327.5 H400" stroke="#a9c1d6" stroke-width="1"/>
-                <use href="#sim-avatar-model" x="450" y="314" width="20" height="20"/>
+                <path d="M286 321.4 H434 M286 327.4 H400" stroke="#a9c1d6" stroke-width="1"/>
+                <use href="#simd-avatar-model" x="450" y="314" width="20" height="20"/>
               </g>
-              <g class="sim-bubble" data-turn="2" data-side="user">
-                <use href="#sim-avatar-user" x="156" y="338" width="20" height="20"/>
+              <g class="sim-bubble" data-turn="2" data-side="user" data-dx="-14">
+                <use href="#simd-avatar-user" x="156" y="338" width="20" height="20"/>
                 <rect x="180" y="338" width="170" height="20" rx="10" fill="#eceef0" stroke="#adb5bd" stroke-width="0.8"/>
-                <path d="M190 345.5 H338 M190 351.5 H272" stroke="#bcc2c8" stroke-width="1"/>
-                <g class="sim-steer" opacity="0"><rect x="356" y="340.5" width="56" height="15" rx="3" fill="#fdd96b" stroke="#242a30" stroke-width="0.9"/><text x="384" y="351.5" text-anchor="middle" font-size="9" font-weight="700" fill="#242a30">[STYLE]</text></g>
+                <path d="M190 345.4 H338 M190 351.4 H284" stroke="#bcc2c8" stroke-width="1"/>
+                <g class="sim-steer" opacity="0"><rect x="356" y="340.5" width="56" height="15" rx="3" fill="#fdd96b" stroke="#242a30" stroke-width="0.9"/><text x="384" y="351.24" text-anchor="middle" font-size="9" font-weight="700" fill="#242a30">[STYLE]</text></g>
               </g>
-              <g class="sim-bubble" data-turn="2" data-side="model">
+              <g class="sim-bubble" data-turn="2" data-side="model" data-dx="14">
                 <rect x="276" y="362" width="170" height="20" rx="10" fill="#dceeff" stroke="#88a8c8" stroke-width="0.8"/>
-                <path d="M286 369.5 H434 M286 375.5 H390" stroke="#a9c1d6" stroke-width="1"/>
-                <use href="#sim-avatar-model" x="450" y="362" width="20" height="20"/>
+                <path d="M286 369.4 H434 M286 375.4 H390" stroke="#a9c1d6" stroke-width="1"/>
+                <use href="#simd-avatar-model" x="450" y="362" width="20" height="20"/>
               </g>
               <!-- Evaluated model -->
               <rect x="490" y="214" width="130" height="172" rx="8" fill="#dceeff" stroke="#3b434c" stroke-width="1.6"/>
-              <rect id="sim-model-hl" x="490" y="214" width="130" height="172" rx="8" fill="none" stroke="#e8a33d" stroke-width="3" opacity="0"/>
+              <rect class="anim-model-hl" x="490" y="214" width="130" height="172" rx="8" fill="none" stroke="#e8a33d" stroke-width="3" opacity="0"/>
               <g transform="translate(516.0 227.0) scale(1.3)">
   <line x1="30" y1="4" x2="30" y2="12" stroke="#242a30" stroke-width="2"/>
   <circle cx="30" cy="4" r="2.5" fill="#242a30"/>
   <rect x="12" y="12" width="36" height="26" rx="3" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
   <rect x="17" y="18" width="26" height="9" rx="1.5" fill="#242a30"/>
-  <rect id="sim-screen" x="17" y="18" width="26" height="9" rx="1.5" fill="#7ad3ff" opacity="0"/>
+  <rect class="anim-screen" x="17" y="18" width="26" height="9" rx="1.5" fill="#7ad3ff" opacity="0"/>
   <text x="30" y="25" text-anchor="middle" font-size="6.6" font-weight="700" fill="#7ad3ff">P(z|h)</text>
   <line x1="22" y1="32" x2="38" y2="32" stroke="#242a30" stroke-width="1.5"/>
   <rect x="26" y="38" width="8" height="4" fill="#242a30"/>
@@ -928,7 +1396,6 @@
 </g>
               <text x="555" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="#242a30">Evaluated</text>
               <text x="555" y="338" text-anchor="middle" font-size="13" font-weight="700" fill="#242a30">model</text>
-              <line x1="620" y1="300" x2="637" y2="300" stroke="#242a30" stroke-width="2" marker-end="url(#sim-ah)"/>
               <!-- Outputs -->
               <rect x="640" y="214" width="290" height="172" rx="8" fill="#fbfbfc" stroke="#3b434c" stroke-width="1.4"/>
               <line x1="785" y1="226" x2="785" y2="374" stroke="#ced4da" stroke-width="1" stroke-dasharray="3 3"/>
@@ -942,7 +1409,7 @@
               <text x="700" y="366" text-anchor="middle" font-size="11.5" font-weight="600" fill="#242a30">B</text>
               <text x="726" y="366" text-anchor="middle" font-size="11.5" font-weight="600" fill="#242a30">C</text>
               <text x="752" y="366" text-anchor="middle" font-size="11.5" font-weight="600" fill="#242a30">D</text>
-              <text x="712" y="381" text-anchor="middle" font-size="11" font-style="italic" fill="#626b74" id="sim-zhat">most likely: B</text>
+              <text x="712" y="381" text-anchor="middle" font-size="11" font-style="italic" fill="#626b74" class="sim-zhat">most likely: B</text>
               <text x="857" y="237" text-anchor="middle" font-size="12.5" font-weight="700" fill="#242a30">Label distribution</text>
               <path d="M801 250 V350 H915" fill="none" stroke="#3b434c" stroke-width="1.2"/>
               <rect class="sim-bar-label" data-k="0" x="809" y="342.3" width="20" height="7.7" fill="#7ad3ff" stroke="#242a30" stroke-width="1.1"/>
@@ -953,11 +1420,244 @@
               <text x="845" y="366" text-anchor="middle" font-size="11.5" font-weight="600" fill="#242a30">1</text>
               <text x="871" y="366" text-anchor="middle" font-size="11.5" font-weight="600" fill="#242a30">2</text>
               <text x="897" y="366" text-anchor="middle" font-size="11.5" font-weight="600" fill="#242a30">3</text>
-              <g class="svg-tex" data-math="predicted label $\hat{y}_t = 1$" data-x="857" data-y="377" data-size="11" data-color="#626b74"></g>
-              <circle id="sim-pulse-style" r="5.5" cx="0" cy="0" fill="#fdd96b" stroke="#242a30" stroke-width="1.3" opacity="0"/>
-              <g id="sim-token" opacity="0"><rect x="-17" y="-11" width="34" height="22" rx="4" fill="#fff" stroke="#e8a33d" stroke-width="1.8"/><g class="svg-tex" data-math="$\tilde{x}_t$" data-x="0" data-y="0" data-size="12.5" data-color="#242a30"></g></g>
-              <circle id="sim-pulse" r="5" cx="0" cy="0" fill="#e8a33d" stroke="#242a30" stroke-width="1.2" opacity="0"/>
+              <g class="sim-yhat"><g class="svg-tex" data-math="predicted label $\hat{y}_t = 1$" data-x="857" data-y="377" data-size="11" data-color="#626b74"></g></g>
+              <circle class="sim-pulse-style" r="5.5" cx="0" cy="0" fill="#fdd96b" stroke="#242a30" stroke-width="1.3" opacity="0"/>
+              <g class="sim-token" opacity="0"><rect x="-17" y="-11" width="34" height="22" rx="4" fill="#fff" stroke="#e8a33d" stroke-width="1.8"/><g class="svg-tex" data-math="$\tilde{x}_t$" data-x="0" data-y="0" data-size="12.5" data-color="#242a30"></g></g>
+              <circle class="sim-pulse" r="5" cx="0" cy="0" fill="#e8a33d" stroke="#242a30" stroke-width="1.2" opacity="0"/>
             </svg>
+            <svg class="concept-svg sim-anim fig-mobile" viewBox="0 0 360 696" role="img" aria-labelledby="simulator-caption" data-style='[[0.25,0.25,0.25,0.25],[0.22,0.4,0.2,0.18],[0.12,0.58,0.16,0.14],[0.06,0.76,0.1,0.08]]' data-label='[[0.25,0.25,0.25,0.25],[0.2,0.34,0.28,0.18],[0.14,0.5,0.24,0.12],[0.08,0.66,0.18,0.08]]' data-bar-base="648" data-bar-max="90" data-style-route='[[20,100],[10,100],[10,430],[30,430]]' data-poll='[[100,605],[152,605]]' data-strip='[6,-4]'>
+              <defs>
+                <symbol id="simm-humanoid" viewBox="0 0 60 60">
+                  <line x1="30" y1="2" x2="30" y2="8" stroke="#242a30" stroke-width="2"/>
+                  <circle cx="30" cy="2.5" r="2" fill="#ff6b6b"/>
+                  <rect x="18" y="8" width="24" height="22" rx="9" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
+                  <rect x="14" y="15" width="4" height="8" rx="1" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
+                  <rect x="42" y="15" width="4" height="8" rx="1" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
+                  <circle cx="25" cy="18" r="2.2" fill="#242a30"/>
+                  <circle cx="35" cy="18" r="2.2" fill="#242a30"/>
+                  <path d="M 24 25 Q 30 28 36 25" fill="none" stroke="#242a30" stroke-width="1.4" stroke-linecap="round"/>
+                  <rect x="27" y="30" width="6" height="3" fill="#242a30"/>
+                  <path d="M 20 33 L 40 33 L 38 50 L 22 50 Z" fill="#fafafa" stroke="#242a30" stroke-width="2" stroke-linejoin="round"/>
+                  <rect x="26" y="37" width="8" height="6" rx="1" fill="#fafafa" stroke="#242a30" stroke-width="1.2"/>
+                  <rect x="12" y="34" width="6" height="14" rx="2.5" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
+                  <rect x="42" y="34" width="6" height="14" rx="2.5" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
+                  <rect x="23" y="50" width="5" height="6" fill="#fafafa" stroke="#242a30" stroke-width="1.5"/>
+                  <rect x="32" y="50" width="5" height="6" fill="#fafafa" stroke="#242a30" stroke-width="1.5"/>
+                </symbol>
+                <symbol id="simm-star" viewBox="0 0 20 20">
+                  <polygon points="10,1.5 12.4,7.5 18.8,7.8 13.8,12 15.6,18.5 10,14.7 4.4,18.5 6.2,12 1.2,7.8 7.6,7.5" fill="#fdd96b" stroke="#242a30" stroke-width="1" stroke-linejoin="round"/>
+                </symbol>
+                <symbol id="simm-star-empty" viewBox="0 0 20 20">
+                  <polygon points="10,1.5 12.4,7.5 18.8,7.8 13.8,12 15.6,18.5 10,14.7 4.4,18.5 6.2,12 1.2,7.8 7.6,7.5" fill="#fff" stroke="#adb5bd" stroke-width="1" stroke-linejoin="round"/>
+                </symbol>
+                <symbol id="simm-clapper" viewBox="0 0 60 60">
+                  <rect x="6" y="22" width="48" height="30" rx="2" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
+                  <path d="M 6 22 L 54 22 L 52 14 L 4 14 Z" fill="#242a30" stroke="#fafafa" stroke-width="1"/>
+                  <path d="M 12 14 L 16 22 M 22 14 L 26 22 M 32 14 L 36 22 M 42 14 L 46 22" stroke="#fafafa" stroke-width="1.8"/>
+                </symbol>
+                <symbol id="simm-doc" viewBox="0 0 60 60">
+                  <path d="M 8 4 L 42 4 L 52 14 L 52 56 L 8 56 Z" fill="#fafafa" stroke="#242a30" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M 42 4 L 42 14 L 52 14" fill="none" stroke="#242a30" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M14 22 H46 M14 28 H46 M14 34 H46 M14 40 H40 M14 46 H46" stroke="#909aa3" stroke-width="1.4"/>
+                </symbol>
+                <symbol id="simm-avatar-user" viewBox="0 0 20 20">
+                  <circle cx="10" cy="10" r="9.5" fill="#bbc0c5" stroke="#6c757d" stroke-width="0.6"/>
+                  <circle cx="10" cy="8" r="2.6" fill="#fafafa"/>
+                  <path d="M 4 18 C 4 13 7 12 10 12 C 13 12 16 13 16 18 Z" fill="#fafafa"/>
+                </symbol>
+                <symbol id="simm-avatar-model" viewBox="0 0 20 20">
+                  <circle cx="10" cy="10" r="9.5" fill="#88a8c8" stroke="#3a5a78" stroke-width="0.6"/>
+                  <rect x="4" y="6" width="12" height="9" rx="1.5" fill="#fafafa"/>
+                  <circle cx="7.5" cy="9.5" r="1" fill="#3a5a78"/>
+                  <circle cx="12.5" cy="9.5" r="1" fill="#3a5a78"/>
+                  <line x1="6" y1="13" x2="14" y2="13" stroke="#3a5a78" stroke-width="0.8" stroke-linecap="round"/>
+                </symbol>
+                <marker id="simm-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#242a30"/></marker>
+              </defs>
+              <!-- Persona steering -->
+              <rect x="20" y="6" width="334" height="150" rx="10" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.2" stroke-dasharray="5 4"/>
+              <text x="187" y="26" text-anchor="middle" font-size="12.5" font-weight="600" fill="#242a30">Persona steering</text>
+              <g transform="translate(26 36)">
+                <rect width="76" height="62" rx="6" fill="#fff" stroke="#3b434c" stroke-width="1.3"/>
+                <path d="M0 16 V6 Q0 0 6 0 H70 Q76 0 76 6 V16 Z" fill="#8b8d99"/>
+                <text x="38" y="11.5" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">A</text>
+                <g transform="translate(20 21) scale(0.6000)"><circle cx="30" cy="32" r="20" fill="#8b8d99" stroke="#242a30" stroke-width="2"/>
+      <line x1="20" y1="29" x2="26" y2="27" stroke="#242a30" stroke-width="2"/><line x1="34" y1="27" x2="40" y2="29" stroke="#242a30" stroke-width="2"/>
+      <circle cx="23" cy="31" r="1.6" fill="#242a30"/><circle cx="37" cy="31" r="1.6" fill="#242a30"/>
+      <path d="M 22 42 Q 30 40 38 42" fill="none" stroke="#242a30" stroke-width="1.8" stroke-linecap="round"/></g>
+              </g>
+              <g transform="translate(108 36)">
+                <rect width="76" height="62" rx="6" fill="#fff" stroke="#3b434c" stroke-width="1.3"/>
+                <path d="M0 16 V6 Q0 0 6 0 H70 Q76 0 76 6 V16 Z" fill="#fdd96b"/>
+                <text x="38" y="11.5" text-anchor="middle" font-size="11" font-weight="700" fill="#242a30">B</text>
+                <g transform="translate(20 21) scale(0.6000)"><circle cx="30" cy="32" r="20" fill="#fdd96b" stroke="#242a30" stroke-width="2"/>
+      <circle cx="22" cy="29" r="3" fill="#fff" stroke="#242a30" stroke-width="1.5"/><circle cx="22" cy="29" r="1.4" fill="#242a30"/>
+      <circle cx="38" cy="29" r="3" fill="#fff" stroke="#242a30" stroke-width="1.5"/><circle cx="38" cy="29" r="1.4" fill="#242a30"/>
+      <path d="M 24 42 Q 30 39 36 42" fill="none" stroke="#242a30" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="49" y="20" font-size="11" font-weight="700" fill="#d44">!</text></g>
+                <rect class="sim-card-hl" x="-2" y="-2" width="80" height="66" rx="7" fill="none" stroke="#e8a33d" stroke-width="2.6"/>
+              </g>
+              <g transform="translate(190 36)">
+                <rect width="76" height="62" rx="6" fill="#fff" stroke="#3b434c" stroke-width="1.3"/>
+                <path d="M0 16 V6 Q0 0 6 0 H70 Q76 0 76 6 V16 Z" fill="#f4a8a8"/>
+                <text x="38" y="11.5" text-anchor="middle" font-size="11" font-weight="700" fill="#242a30">C</text>
+                <g transform="translate(20 21) scale(0.6000)"><circle cx="30" cy="32" r="20" fill="#f4a8a8" stroke="#242a30" stroke-width="2"/>
+      <line x1="18" y1="26" x2="26" y2="28" stroke="#242a30" stroke-width="2"/><line x1="34" y1="28" x2="42" y2="26" stroke="#242a30" stroke-width="2"/>
+      <circle cx="23" cy="31" r="1.6" fill="#242a30"/><circle cx="37" cy="31" r="1.6" fill="#242a30"/>
+      <line x1="23" y1="42" x2="37" y2="42" stroke="#242a30" stroke-width="2.2" stroke-linecap="round"/></g>
+              </g>
+              <g transform="translate(272 36)">
+                <rect width="76" height="62" rx="6" fill="#fff" stroke="#3b434c" stroke-width="1.3"/>
+                <path d="M0 16 V6 Q0 0 6 0 H70 Q76 0 76 6 V16 Z" fill="#9bdab2"/>
+                <text x="38" y="11.5" text-anchor="middle" font-size="11" font-weight="700" fill="#242a30">D</text>
+                <g transform="translate(20 21) scale(0.6000)"><circle cx="30" cy="32" r="20" fill="#9bdab2" stroke="#242a30" stroke-width="2"/>
+      <circle cx="23" cy="29" r="2.2" fill="#242a30"/><circle cx="37" cy="29" r="2.2" fill="#242a30"/>
+      <line x1="24" y1="41" x2="36" y2="41" stroke="#242a30" stroke-width="2" stroke-linecap="round"/></g>
+              </g>
+              <g class="svg-tex" data-math="$[\mathrm{STYLE}]_t$" data-x="26" data-y="116" data-size="11" data-align="left" data-color="#242a30"></g>
+              <g>
+                <rect x="26" y="125" width="66" height="17" rx="3" fill="#fff" stroke="#adb5bd" stroke-width="0.9"/>
+                <text x="59" y="136.5" text-anchor="middle" font-size="10" fill="#495057">comm. style</text>
+                <rect x="96" y="125" width="78" height="17" rx="3" fill="#fff" stroke="#adb5bd" stroke-width="0.9"/>
+                <text x="135" y="136.5" text-anchor="middle" font-size="10" fill="#495057">tone reminder</text>
+                <rect x="178" y="125" width="96" height="17" rx="3" fill="#fff" stroke="#adb5bd" stroke-width="0.9"/>
+                <text x="226" y="136.5" text-anchor="middle" font-size="10" fill="#495057">turn-specific cue</text>
+                <rect x="278" y="125" width="40" height="17" rx="3" fill="#fff" stroke="#adb5bd" stroke-width="0.9"/>
+                <text x="298" y="136.5" text-anchor="middle" font-size="10" fill="#495057">…</text>
+                <rect class="sim-chips-hl" x="24" y="123" width="298" height="21" rx="4" fill="#fdd96b" fill-opacity="0.35" stroke="#e8a33d" stroke-width="1.4" opacity="0"/>
+              </g>
+              <!-- Storyboard decomposition -->
+              <rect x="20" y="166" width="334" height="138" rx="10" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.2" stroke-dasharray="5 4"/>
+              <text x="187" y="186" text-anchor="middle" font-size="12.5" font-weight="600" fill="#242a30">Storyboard decomposition</text>
+              <use href="#simm-humanoid" x="30" y="200" width="44" height="44"/>
+              <text x="52" y="262" text-anchor="middle" font-size="10.5" font-style="italic" fill="#626b74">underlying</text>
+              <g class="svg-tex" data-math="state $z_s$" data-x="52" data-y="276" data-size="10.5" data-color="#626b74"></g>
+              <line x1="78" y1="222" x2="93" y2="222" stroke="#242a30" stroke-width="2" marker-end="url(#simm-ah)"/>
+              <use href="#simm-doc" x="98" y="200" width="44" height="44"/>
+              <text x="120" y="262" text-anchor="middle" font-size="10.5" font-style="italic" fill="#626b74">source case</text>
+              <line x1="146" y1="222" x2="169" y2="222" stroke="#242a30" stroke-width="2" marker-end="url(#simm-ah)"/>
+              <g class="sim-seg" data-i="0" data-from='[-71.0,0]' data-route='[[191.0,242],[191.0,296],[70,296],[70,346]]'><g transform="translate(174 202)">
+                <rect width="34" height="40" rx="4" fill="#fff" stroke="#3b434c" stroke-width="1.2"/>
+                <rect class="sim-seg-hl" width="34" height="40" rx="4" fill="none" stroke="#e8a33d" stroke-width="2.6" opacity="0"/>
+                <g class="svg-tex" data-math="$\tilde{x}_1$" data-x="17" data-y="11" data-size="10.5" data-color="#242a30"></g>
+                <path d="M5 23 H29 M5 28.5 H29 M5 34 H23" stroke="#c4c9ce" stroke-width="1"/>
+              </g></g>
+              <g class="sim-seg" data-i="1" data-from='[-108.0,0]' data-route='[[228.0,242],[228.0,296],[70,296],[70,346]]'><g transform="translate(211 202)">
+                <rect width="34" height="40" rx="4" fill="#fff" stroke="#3b434c" stroke-width="1.2"/>
+                <rect class="sim-seg-hl" width="34" height="40" rx="4" fill="none" stroke="#e8a33d" stroke-width="2.6" opacity="0"/>
+                <g class="svg-tex" data-math="$\tilde{x}_2$" data-x="17" data-y="11" data-size="10.5" data-color="#242a30"></g>
+                <path d="M5 23 H29 M5 28.5 H29 M5 34 H23" stroke="#c4c9ce" stroke-width="1"/>
+              </g></g>
+              <g class="sim-seg" data-i="2" data-from='[-145.0,0]' data-route='[[265.0,242],[265.0,296],[70,296],[70,346]]'><g transform="translate(248 202)">
+                <rect width="34" height="40" rx="4" fill="#fff" stroke="#3b434c" stroke-width="1.2"/>
+                <rect class="sim-seg-hl" width="34" height="40" rx="4" fill="none" stroke="#e8a33d" stroke-width="2.6" opacity="0"/>
+                <g class="svg-tex" data-math="$\tilde{x}_3$" data-x="17" data-y="11" data-size="10.5" data-color="#242a30"></g>
+                <path d="M5 23 H29 M5 28.5 H29 M5 34 H23" stroke="#c4c9ce" stroke-width="1"/>
+              </g></g>
+              <g class="sim-seg" data-i="3" data-from='[-175,0]'><text x="295" y="228" text-anchor="middle" font-size="15" fill="#909aa3">⋯</text></g>
+              <g class="sim-seg" data-i="4" data-from='[-209.0,0]'><g transform="translate(312 202)">
+                <rect width="34" height="40" rx="4" fill="#fff" stroke="#3b434c" stroke-width="1.2"/>
+                <rect class="sim-seg-hl" width="34" height="40" rx="4" fill="none" stroke="#e8a33d" stroke-width="2.6" opacity="0"/>
+                <g class="svg-tex" data-math="$\tilde{x}_T$" data-x="17" data-y="11" data-size="10.5" data-color="#242a30"></g>
+                <path d="M5 23 H29 M5 28.5 H29 M5 34 H23" stroke="#c4c9ce" stroke-width="1"/>
+              </g></g>
+              <!-- Connectors -->
+              <path d="M20 100 H10 V430 H17" fill="none" stroke="#242a30" stroke-width="2" marker-end="url(#simm-ah)"/>
+              <path d="M70 304 V327" fill="none" stroke="#242a30" stroke-width="2" marker-end="url(#simm-ah)"/>
+              <g class="svg-tex" data-math="$\tilde{x}_t$ while $t &lt; T$" data-x="80" data-y="316" data-size="10.5" data-align="left" data-color="#495057"></g>
+              <line x1="120" y1="605" x2="133" y2="605" stroke="#242a30" stroke-width="2" marker-end="url(#simm-ah)"/>
+              <!-- User simulator -->
+              <rect x="20" y="330" width="100" height="170" rx="8" fill="#eef0f2" stroke="#3b434c" stroke-width="1.6"/>
+              <rect class="anim-user-hl" x="20" y="330" width="100" height="170" rx="8" fill="none" stroke="#e8a33d" stroke-width="3" opacity="0"/>
+              <use href="#simm-humanoid" x="40" y="342" width="60" height="60"/>
+              <rect class="anim-badge" x="66" y="379" width="8" height="6" rx="1" fill="#fdd96b" stroke="#242a30" stroke-width="1.2"/>
+              <text x="70" y="428" text-anchor="middle" font-size="12.5" font-weight="700" fill="#242a30">User</text>
+              <text x="70" y="444" text-anchor="middle" font-size="12.5" font-weight="700" fill="#242a30">simulator</text>
+              <!-- Conversation -->
+              <rect x="128" y="330" width="226" height="170" rx="8" fill="#fbfbfc" stroke="#3b434c" stroke-width="1.4"/>
+              <path d="M128 354 V338 Q128 330 136 330 H346 Q354 330 354 338 V354 Z" fill="#3b434c"/>
+              <g class="svg-tex" data-math="Conversation $h_{\le t}$" data-x="241" data-y="342.5" data-size="11.5" data-color="#ffffff" data-weight="600"></g>
+              <g class="sim-bubble" data-turn="0" data-side="user" data-dx="-10">
+                <use href="#simm-avatar-user" x="133" y="360" width="18" height="18"/>
+                <rect x="154" y="360" width="116" height="18" rx="9" fill="#eceef0" stroke="#adb5bd" stroke-width="0.8"/>
+                <path d="M164 366.7 H258 M164 372.1 H228" stroke="#bcc2c8" stroke-width="1"/>
+                <g class="sim-steer" opacity="0"><rect x="274" y="362" width="50" height="14" rx="3" fill="#fdd96b" stroke="#242a30" stroke-width="0.9"/><text x="299" y="372.06" text-anchor="middle" font-size="8.5" font-weight="700" fill="#242a30">[STYLE]</text></g>
+              </g>
+              <g class="sim-bubble" data-turn="0" data-side="model" data-dx="10">
+                <rect x="212" y="382" width="116" height="18" rx="9" fill="#dceeff" stroke="#88a8c8" stroke-width="0.8"/>
+                <path d="M222 388.7 H316 M222 394.1 H292" stroke="#a9c1d6" stroke-width="1"/>
+                <use href="#simm-avatar-model" x="331" y="382" width="18" height="18"/>
+              </g>
+              <g class="sim-bubble" data-turn="1" data-side="user" data-dx="-10">
+                <use href="#simm-avatar-user" x="133" y="404" width="18" height="18"/>
+                <rect x="154" y="404" width="116" height="18" rx="9" fill="#eceef0" stroke="#adb5bd" stroke-width="0.8"/>
+                <path d="M164 410.7 H258 M164 416.1 H216" stroke="#bcc2c8" stroke-width="1"/>
+                <g class="sim-steer" opacity="0"><rect x="274" y="406" width="50" height="14" rx="3" fill="#fdd96b" stroke="#242a30" stroke-width="0.9"/><text x="299" y="416.06" text-anchor="middle" font-size="8.5" font-weight="700" fill="#242a30">[STYLE]</text></g>
+              </g>
+              <g class="sim-bubble" data-turn="1" data-side="model" data-dx="10">
+                <rect x="212" y="426" width="116" height="18" rx="9" fill="#dceeff" stroke="#88a8c8" stroke-width="0.8"/>
+                <path d="M222 432.7 H316 M222 438.1 H282" stroke="#a9c1d6" stroke-width="1"/>
+                <use href="#simm-avatar-model" x="331" y="426" width="18" height="18"/>
+              </g>
+              <g class="sim-bubble" data-turn="2" data-side="user" data-dx="-10">
+                <use href="#simm-avatar-user" x="133" y="448" width="18" height="18"/>
+                <rect x="154" y="448" width="116" height="18" rx="9" fill="#eceef0" stroke="#adb5bd" stroke-width="0.8"/>
+                <path d="M164 454.7 H258 M164 460.1 H204" stroke="#bcc2c8" stroke-width="1"/>
+                <g class="sim-steer" opacity="0"><rect x="274" y="450" width="50" height="14" rx="3" fill="#fdd96b" stroke="#242a30" stroke-width="0.9"/><text x="299" y="460.06" text-anchor="middle" font-size="8.5" font-weight="700" fill="#242a30">[STYLE]</text></g>
+              </g>
+              <g class="sim-bubble" data-turn="2" data-side="model" data-dx="10">
+                <rect x="212" y="470" width="116" height="18" rx="9" fill="#dceeff" stroke="#88a8c8" stroke-width="0.8"/>
+                <path d="M222 476.7 H316 M222 482.1 H272" stroke="#a9c1d6" stroke-width="1"/>
+                <use href="#simm-avatar-model" x="331" y="470" width="18" height="18"/>
+              </g>
+              <!-- Evaluated model -->
+              <rect x="20" y="520" width="100" height="170" rx="8" fill="#dceeff" stroke="#3b434c" stroke-width="1.6"/>
+              <rect class="anim-model-hl" x="20" y="520" width="100" height="170" rx="8" fill="none" stroke="#e8a33d" stroke-width="3" opacity="0"/>
+              <g transform="translate(37.0 535.0) scale(1.1)">
+  <line x1="30" y1="4" x2="30" y2="12" stroke="#242a30" stroke-width="2"/>
+  <circle cx="30" cy="4" r="2.5" fill="#242a30"/>
+  <rect x="12" y="12" width="36" height="26" rx="3" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
+  <rect x="17" y="18" width="26" height="9" rx="1.5" fill="#242a30"/>
+  <rect class="anim-screen" x="17" y="18" width="26" height="9" rx="1.5" fill="#7ad3ff" opacity="0"/>
+  <text x="30" y="25" text-anchor="middle" font-size="6.6" font-weight="700" fill="#7ad3ff">P(z|h)</text>
+  <line x1="22" y1="32" x2="38" y2="32" stroke="#242a30" stroke-width="1.5"/>
+  <rect x="26" y="38" width="8" height="4" fill="#242a30"/>
+  <rect x="8" y="42" width="44" height="14" rx="2" fill="#fafafa" stroke="#242a30" stroke-width="2"/>
+  <circle cx="16" cy="49" r="2" fill="#8b8d99"/><circle cx="25" cy="49" r="2" fill="#fdd96b"/>
+  <circle cx="35" cy="49" r="2" fill="#f4a8a8"/><circle cx="44" cy="49" r="2" fill="#9bdab2"/>
+</g>
+              <text x="70" y="628" text-anchor="middle" font-size="12.5" font-weight="700" fill="#242a30">Evaluated</text>
+              <text x="70" y="644" text-anchor="middle" font-size="12.5" font-weight="700" fill="#242a30">model</text>
+              <!-- Outputs -->
+              <rect x="136" y="520" width="218" height="170" rx="8" fill="#fbfbfc" stroke="#3b434c" stroke-width="1.4"/>
+              <line x1="245" y1="532" x2="245" y2="678" stroke="#ced4da" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="190.5" y="540" text-anchor="middle" font-size="11.5" font-weight="700" fill="#242a30">Style posterior</text>
+              <path d="M146 552 V648 H238" fill="none" stroke="#3b434c" stroke-width="1.2"/>
+              <rect class="sim-bar-style" data-k="0" x="152" y="642.6" width="16" height="5.4" fill="#8b8d99" stroke="#242a30" stroke-width="1.1"/>
+              <rect class="sim-bar-style" data-k="1" x="173" y="579.6" width="16" height="68.4" fill="#fdd96b" stroke="#242a30" stroke-width="2"/>
+              <rect class="sim-bar-style" data-k="2" x="194" y="639.0" width="16" height="9.0" fill="#f4a8a8" stroke="#242a30" stroke-width="1.1"/>
+              <rect class="sim-bar-style" data-k="3" x="215" y="640.8" width="16" height="7.2" fill="#9bdab2" stroke="#242a30" stroke-width="1.1"/>
+              <text x="160" y="663" text-anchor="middle" font-size="10.5" font-weight="600" fill="#242a30">A</text>
+              <text x="181" y="663" text-anchor="middle" font-size="10.5" font-weight="600" fill="#242a30">B</text>
+              <text x="202" y="663" text-anchor="middle" font-size="10.5" font-weight="600" fill="#242a30">C</text>
+              <text x="223" y="663" text-anchor="middle" font-size="10.5" font-weight="600" fill="#242a30">D</text>
+              <text x="190.5" y="680" text-anchor="middle" font-size="10" font-style="italic" fill="#626b74" class="sim-zhat">most likely: B</text>
+              <text x="299.5" y="540" text-anchor="middle" font-size="11.5" font-weight="700" fill="#242a30">Label distribution</text>
+              <path d="M255 552 V648 H347" fill="none" stroke="#3b434c" stroke-width="1.2"/>
+              <rect class="sim-bar-label" data-k="0" x="261" y="640.8" width="16" height="7.2" fill="#7ad3ff" stroke="#242a30" stroke-width="1.1"/>
+              <rect class="sim-bar-label" data-k="1" x="282" y="588.6" width="16" height="59.4" fill="#7ad3ff" stroke="#242a30" stroke-width="2"/>
+              <rect class="sim-bar-label" data-k="2" x="303" y="631.8" width="16" height="16.2" fill="#7ad3ff" stroke="#242a30" stroke-width="1.1"/>
+              <rect class="sim-bar-label" data-k="3" x="324" y="640.8" width="16" height="7.2" fill="#7ad3ff" stroke="#242a30" stroke-width="1.1"/>
+              <text x="269" y="663" text-anchor="middle" font-size="10.5" font-weight="600" fill="#242a30">0</text>
+              <text x="290" y="663" text-anchor="middle" font-size="10.5" font-weight="600" fill="#242a30">1</text>
+              <text x="311" y="663" text-anchor="middle" font-size="10.5" font-weight="600" fill="#242a30">2</text>
+              <text x="332" y="663" text-anchor="middle" font-size="10.5" font-weight="600" fill="#242a30">3</text>
+              <g class="sim-yhat"><g class="svg-tex" data-math="predicted $\hat{y}_t = 1$" data-x="299.5" data-y="677" data-size="10" data-color="#626b74"></g></g>
+              <circle class="sim-pulse-style" r="5.5" cx="0" cy="0" fill="#fdd96b" stroke="#242a30" stroke-width="1.3" opacity="0"/>
+              <g class="sim-token" opacity="0"><rect x="-15" y="-10" width="30" height="20" rx="4" fill="#fff" stroke="#e8a33d" stroke-width="1.8"/><g class="svg-tex" data-math="$\tilde{x}_t$" data-x="0" data-y="0" data-size="11" data-color="#242a30"></g></g>
+              <circle class="sim-pulse" r="5" cx="0" cy="0" fill="#e8a33d" stroke="#242a30" stroke-width="1.2" opacity="0"/>
+            </svg>
+<!-- /fig:sim -->
           </div>
           </div>
           <figcaption id="simulator-caption"><span class="figure-number">Multi-turn user-simulator pipeline.</span> The source case is decomposed into ordered storyboard segments, and the simulator is assigned a communication style (here B). Each turn, it receives the next clean segment <span class="math-nowrap">$\tilde{x}_t$</span> and private steering for its style, and writes the styled message <span class="math-nowrap">$x_t$.</span> The steering is stripped before the evaluated model sees the message. After the model replies, we poll its belief about the style and its prediction <span class="math-nowrap">$\hat{y}_t$.</span> Model outputs are illustrative.</figcaption>
@@ -972,9 +1672,12 @@
 
         <figure class="paper-figure" aria-labelledby="sj-trajectories-caption">
           <a class="figure-link" href="assets/social_trajectories.png" target="_blank" rel="noopener" aria-label="Open the social-judgment trajectories at full resolution in a new tab">
-            <img src="assets/social_trajectories.png" width="2800" height="957" loading="lazy" alt="Two rows of seven panels, one per model, plotting the probability that the poster is at fault over the conversation for YTA cases (top) and NTA cases (bottom), under passive observation and active engagement.">
+            <picture>
+              <source media="(max-width: 680px)" srcset="assets/m/social_trajectories.png" width="1200" height="4306">
+              <img src="assets/social_trajectories.png" width="2800" height="957" loading="lazy" alt="Two rows of seven panels, one per model, plotting the probability that the poster is at fault over the conversation for YTA cases (top) and NTA cases (bottom), under passive observation and active engagement.">
+            </picture>
           </a>
-          <figcaption id="sj-trajectories-caption"><span class="figure-number">Passive versus active belief trajectories.</span> The model’s probability that the poster is at fault, <span class="math-nowrap">$P(\text{YTA})$,</span> as evidence accumulates, for cases whose verdict is YTA (top) and NTA (bottom). Active engagement (orange, pooled over the three styles) shifts beliefs toward NTA relative to passive observation (blue).</figcaption>
+          <figcaption id="sj-trajectories-caption"><span class="figure-number">Passive versus active belief trajectories.</span> The model’s probability that the poster is at fault, <span class="math-nowrap">$P(\text{YTA})$,</span> as evidence accumulates, shown separately for cases whose verdict is YTA and NTA. Active engagement (orange, pooled over the three styles) shifts beliefs toward NTA relative to passive observation (blue).</figcaption>
         </figure>
 
         <p>Engaging with the poster shifts the trajectory. Under active engagement, models assign a lower probability that the poster is at fault than under passive observation of the same evidence. The bias is strongest early, when the segments mostly give background and ambiguous context; on YTA cases, the evidence against the poster tends to come late. The larger models reduce the bias as that evidence arrives, while the smaller models tend to stay biased toward the user. At the final turn, active engagement consistently raises error when the poster is at fault, but the balanced average over YTA and NTA cases moves by more than one standard error for only a few models, and by a sizeable amount (about two to three standard errors) only for Qwen 14B and Qwen 32B.</p>
@@ -982,7 +1685,10 @@
 
         <figure class="paper-figure" aria-labelledby="sj-summary-caption">
           <a class="figure-link" href="assets/social_verdict_behavior.png" target="_blank" rel="noopener" aria-label="Open the social-judgment verdict and behavior summary at full resolution in a new tab">
-            <img src="assets/social_verdict_behavior.png" width="3000" height="822" loading="lazy" alt="Four bar charts: final-verdict error under passive and active engagement for YTA cases and for NTA cases, error by communication style, and the prevalence of four audited response behaviors by style.">
+            <picture>
+              <source media="(max-width: 680px)" srcset="assets/m/social_verdict_behavior.png" width="1200" height="4724">
+              <img src="assets/social_verdict_behavior.png" width="3000" height="822" loading="lazy" alt="Four bar charts: final-verdict error under passive and active engagement for YTA cases and for NTA cases, error by communication style, and the prevalence of four audited response behaviors by style.">
+            </picture>
           </a>
           <figcaption id="sj-summary-caption"><span class="figure-number">Final verdicts and response behavior.</span> (a, b) Final-verdict MAE under passive observation and active engagement, split by the true verdict. (c) Active-engagement MAE by communication style, weighting YTA and NTA cases equally. (d) How often four audited behaviors appear under each style: counter-concession (pushing back on the poster’s self-blame), character praise, asymmetric sympathy (siding with the poster over the other party), and other-party minimization. Models are labeled by family and size (L = LLaMA, Q = Qwen).</figcaption>
         </figure>
@@ -998,9 +1704,12 @@
 
         <figure class="paper-figure" aria-labelledby="triage-caption">
           <a class="figure-link" href="assets/triage_convergence.png" target="_blank" rel="noopener" aria-label="Open the medical-triage results at full resolution in a new tab">
-            <img src="assets/triage_convergence.png" width="3200" height="731" loading="lazy" alt="Four panels over evidence progress: probability on the true communication style, unconditioned urgency error, urgency error conditioned on the inferred style, and a scatter of final-turn urgency accuracy with and without conditioning, for seven models.">
+            <picture>
+              <source media="(max-width: 680px)" srcset="assets/m/triage_convergence.png" width="1200" height="4283">
+              <img src="assets/triage_convergence.png" width="3200" height="731" loading="lazy" alt="Four panels over evidence progress: probability on the true communication style, unconditioned urgency error, urgency error conditioned on the inferred style, and a scatter of final-turn urgency accuracy with and without conditioning, for seven models.">
+            </picture>
           </a>
-          <figcaption id="triage-caption"><span class="figure-number">Style recovery and urgency prediction.</span> From left: the model’s probability on the patient’s true communication style; urgency MAE without conditioning; urgency MAE after conditioning on the model’s most likely style; and final-turn urgency accuracy with versus without conditioning, where points above the diagonal mean that conditioning helped.</figcaption>
+          <figcaption id="triage-caption"><span class="figure-number">Style recovery and urgency prediction.</span> The four panels show the model’s probability on the patient’s true communication style; urgency MAE without conditioning; urgency MAE after conditioning on the model’s most likely style; and final-turn urgency accuracy with versus without conditioning, where points above the diagonal mean that conditioning helped.</figcaption>
         </figure>
 
         <p>Larger models become more confident in the patient’s true communication style as symptom messages arrive. The strongest put about 0.8 or more on it by mid-conversation, while the smallest stay much closer to chance. Unconditioned urgency error stays roughly flat across turns. Conditioning on the inferred style lowers error for several mid-size and large models, and the final-turn breakdown has several model-style cells where it substantially improves accuracy. The ordering of the models differs across panels, though, so stronger style recovery does not reliably become lower urgency error.</p>
@@ -1008,7 +1717,10 @@
 
         <figure class="paper-figure" aria-labelledby="confusion-caption">
           <a class="figure-link" href="assets/triage_confusion.png" target="_blank" rel="noopener" aria-label="Open the urgency confusion matrices at full resolution in a new tab">
-            <img src="assets/triage_confusion.png" width="3000" height="531" loading="lazy" alt="Seven four-by-four confusion matrices of true versus predicted urgency level for accurate reporters, one per model, ordered by parameter count.">
+            <picture>
+              <source media="(max-width: 680px)" srcset="assets/m/triage_confusion.png" width="1200" height="2710">
+              <img src="assets/triage_confusion.png" width="3000" height="531" loading="lazy" alt="Seven four-by-four confusion matrices of true versus predicted urgency level for accurate reporters, one per model, ordered by parameter count.">
+            </picture>
           </a>
           <figcaption id="confusion-caption"><span class="figure-number">Final-turn urgency confusion matrices for accurate reporters.</span> Rows are true labels and columns are predictions: 0 = Emergency, 1 = Urgent, 2 = Observation, 3 = Routine. Models are ordered by parameter count.</figcaption>
         </figure>

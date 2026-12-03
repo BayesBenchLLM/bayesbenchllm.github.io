@@ -96,6 +96,15 @@
     return element;
   };
 
+  /* Text width for labels inside a diagram that is not displayed (the desktop
+   * or phone copy that is hidden), where the SVG cannot measure itself. */
+  const measureCtx = document.createElement('canvas').getContext('2d');
+  const measureText = (str, size, weight, style) => {
+    if (!measureCtx) return str.length * size * 0.52;
+    measureCtx.font = `${style || 'normal'} ${weight || '400'} ${size}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+    return measureCtx.measureText(str).width;
+  };
+
   /* ------------------------------------------------------------------------
    * Pure Native SVG Math & Mixed-Text Renderer (ZERO <foreignObject>)
    * Uses MathJax v4 tex2svg() vector <path> groups + native SVG <text>,
@@ -200,7 +209,7 @@
         }, inner);
         tEl.style.fill = color;
         tEl.textContent = trimmed;
-        const w = tEl.getComputedTextLength();
+        const w = tEl.getComputedTextLength() || measureText(trimmed, fontSize, tok.bold ? '700' : baseWeight, fontStyle);
         curX += w;
 
         if (str.endsWith('\u2002')) curX += fontSize * 0.5;
@@ -275,63 +284,9 @@
   window.__renderSvgMath = renderAllSvgMath;
 
   /* ------------------------------------------------------------------------
-   * Bookbag-and-poker-chip figure: chips are drawn one per step and the
-   * Bayesian posterior on bag A is extended after each draw. The static
-   * markup holds the final state, so the figure reads fine without script.
-   * ------------------------------------------------------------------------ */
-  const bookbag = document.getElementById('bookbag-fig');
-  if (bookbag) {
-    const SEQ = 'RRBRRRBRBR';
-    const RATIO = 7 / 3;
-    const X = (t) => 370 + 45 * t;
-    const Y = (p) => 182 - 100 * p;
-    const posterior = [0.5];
-    let lead = 0;
-    for (const chip of SEQ) {
-      lead += chip === 'R' ? 1 : -1;
-      posterior.push(1 / (1 + Math.pow(RATIO, -lead)));
-    }
-
-    const chips = Array.from(bookbag.querySelectorAll('.bb-chip'));
-    const dots = Array.from(bookbag.querySelectorAll('.bb-dot'));
-    const curve = bookbag.querySelector('#bb-curve');
-    const value = bookbag.querySelector('#bb-value');
-    const N = SEQ.length;
-    const STEP = 0.9;
-    const HOLD = 2.8;
-    const DURATION = N * STEP + 0.4 + HOLD;
-    const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-    const lerp = (a, b, u) => a + (b - a) * u;
-
-    const render = (time) => {
-      for (let i = 0; i < N; i++) {
-        const a = clamp((time - i * STEP - 0.1) / 0.3, 0, 1);
-        chips[i].setAttribute('opacity', a.toFixed(3));
-        chips[i].setAttribute('transform', 'translate(0 ' + ((1 - a) * -12).toFixed(2) + ')');
-      }
-      const pts = [[X(0), Y(posterior[0])]];
-      let last = 0;
-      for (let i = 0; i < N; i++) {
-        const s = clamp((time - i * STEP - 0.4) / 0.35, 0, 1);
-        if (s <= 0) break;
-        pts.push([lerp(X(i), X(i + 1), s), lerp(Y(posterior[i]), Y(posterior[i + 1]), s)]);
-        if (s >= 1) last = i + 1;
-      }
-      curve.setAttribute('d', 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L'));
-      dots.forEach((dot, k) => dot.setAttribute('opacity', k <= last ? '1' : '0'));
-      value.setAttribute('x', String(X(last)));
-      value.setAttribute('y', (Y(posterior[last]) - 11).toFixed(1));
-      value.textContent = posterior[last].toFixed(2);
-    };
-
-    if (chips.length === N && dots.length === N + 1 && curve && value) {
-      if (reducedMotion) render(DURATION);
-      else playWhenVisible(bookbag, render, DURATION);
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-   * Shared timeline helpers for the two simulation diagrams.
+   * Shared timeline helpers. Every animated diagram exists in a desktop and a
+   * phone layout; each <svg> carries its own geometry in data attributes, so
+   * one engine runs both copies. Only the copy on screen plays.
    * ------------------------------------------------------------------------ */
   const clamp01 = (x) => Math.max(0, Math.min(1, x));
   const span = (u, a, b) => clamp01((u - a) / (b - a));
@@ -340,15 +295,32 @@
   const mix = (a, b, u) => a + (b - a) * u;
   const mixArr = (a, b, u) => a.map((v, k) => mix(v, b[k], u));
   const setOp = (node, v) => node && node.setAttribute('opacity', clamp01(v).toFixed(3));
-  const alongPath = (path, u) => {
-    const len = path.getTotalLength();
-    return path.getPointAtLength(ease(clamp01(u)) * len);
+  const data = (node, key) => JSON.parse(node.dataset[key]);
+
+  /* Point at fraction u (eased) along a polyline [[x, y], ...]. */
+  const along = (pts, u) => {
+    const segs = [];
+    let total = 0;
+    for (let i = 1; i < pts.length; i++) {
+      const len = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      segs.push(len);
+      total += len;
+    }
+    let dist = ease(clamp01(u)) * total;
+    for (let i = 0; i < segs.length; i++) {
+      if (dist <= segs[i] || i === segs.length - 1) {
+        const f = segs[i] ? Math.min(1, dist / segs[i]) : 0;
+        return [mix(pts[i][0], pts[i + 1][0], f), mix(pts[i][1], pts[i + 1][1], f)];
+      }
+      dist -= segs[i];
+    }
+    return pts[pts.length - 1];
   };
-  const travel = (dot, path, u) => {
+  const travel = (dot, pts, u) => {
     if (u <= 0 || u >= 1) { setOp(dot, 0); return; }
-    const pt = alongPath(path, u);
-    dot.setAttribute('cx', pt.x.toFixed(1));
-    dot.setAttribute('cy', pt.y.toFixed(1));
+    const [x, y] = along(pts, u);
+    dot.setAttribute('cx', x.toFixed(1));
+    dot.setAttribute('cy', y.toFixed(1));
     setOp(dot, Math.min(1, u * 10, (1 - u) * 10));
   };
   const setBars = (nodes, values, base, maxH) => {
@@ -362,9 +334,59 @@
       bar.setAttribute('stroke-width', spread > 0.02 && values[k] > top - 0.005 ? '2' : '1.1');
     });
   };
-  const runTimeline = (svg, render, duration) => {
-    if (reducedMotion) render(duration - 1.2);
+  const runTimeline = (svg, render, duration, finalTime) => {
+    if (reducedMotion) render(finalTime);
     else playWhenVisible(svg, render, duration);
+  };
+
+  /* ------------------------------------------------------------------------
+   * Bookbag-and-poker-chip figure: chips are drawn one per step and the
+   * Bayesian posterior on bag A is extended after each draw.
+   * ------------------------------------------------------------------------ */
+  const initBookbag = (svg) => {
+    const SEQ = 'RRBRRRBRBR';
+    const x0 = Number(svg.dataset.x0);
+    const dx = Number(svg.dataset.dx);
+    const ybase = Number(svg.dataset.ybase);
+    const yh = Number(svg.dataset.yh);
+    const X = (t) => x0 + dx * t;
+    const Y = (p) => ybase - yh * p;
+    const posterior = [0.5];
+    let lead = 0;
+    for (const chip of SEQ) {
+      lead += chip === 'R' ? 1 : -1;
+      posterior.push(1 / (1 + Math.pow(7 / 3, -lead)));
+    }
+    const chips = Array.from(svg.querySelectorAll('.bb-chip'));
+    const dots = Array.from(svg.querySelectorAll('.bb-dot'));
+    const curve = svg.querySelector('.bb-curve');
+    const value = svg.querySelector('.bb-value');
+    const N = SEQ.length;
+    const STEP = 0.9;
+    const DURATION = N * STEP + 0.4 + 2.8;
+    if (chips.length !== N || dots.length !== N + 1 || !curve || !value) return;
+
+    const render = (time) => {
+      for (let i = 0; i < N; i++) {
+        const a = span(time, i * STEP + 0.1, i * STEP + 0.4);
+        setOp(chips[i], a);
+        chips[i].setAttribute('transform', 'translate(0 ' + ((1 - a) * -12).toFixed(2) + ')');
+      }
+      const pts = [[X(0), Y(posterior[0])]];
+      let last = 0;
+      for (let i = 0; i < N; i++) {
+        const s = span(time, i * STEP + 0.4, i * STEP + 0.75);
+        if (s <= 0) break;
+        pts.push([mix(X(i), X(i + 1), s), mix(Y(posterior[i]), Y(posterior[i + 1]), s)]);
+        if (s >= 1) last = i + 1;
+      }
+      curve.setAttribute('d', 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L'));
+      dots.forEach((dot, k) => dot.setAttribute('opacity', k <= last ? '1' : '0'));
+      value.setAttribute('x', String(X(last)));
+      value.setAttribute('y', (Y(posterior[last]) - 11).toFixed(1));
+      value.textContent = posterior[last].toFixed(2);
+    };
+    runTimeline(svg, render, DURATION, DURATION);
   };
 
   /* ------------------------------------------------------------------------
@@ -372,12 +394,15 @@
    * rates one movie per turn; the model's type posterior and its prediction
    * for the held-out movie update after each rating.
    * ------------------------------------------------------------------------ */
-  const recFig = document.getElementById('rec-fig');
-  if (recFig) {
-    const means = JSON.parse(recFig.dataset.means);
-    const held = JSON.parse(recFig.dataset.held);
-    const trueType = Number(recFig.dataset.true);
-    const sig2 = Number(recFig.dataset.sig2);
+  const initRecommender = (svg) => {
+    const means = data(svg, 'means');
+    const held = data(svg, 'held');
+    const trueType = Number(svg.dataset.true);
+    const sig2 = Number(svg.dataset.sig2);
+    const base = Number(svg.dataset.barBase);
+    const maxH = Number(svg.dataset.barMax);
+    const starW = Number(svg.dataset.starW);
+    const drawRoute = data(svg, 'drawRoute');
     const ratings = means[trueType];
     const post = [[0.25, 0.25, 0.25, 0.25]];
     let logw = [0, 0, 0, 0];
@@ -390,20 +415,28 @@
     });
     const pred = post.map((p) => p.reduce((acc, pk, k) => acc + pk * held[k], 0));
 
-    const cards = Array.from(recFig.querySelectorAll('.rec-card'));
-    const bands = Array.from(recFig.querySelectorAll('.rec-band'));
-    const bars = Array.from(recFig.querySelectorAll('.rec-bar'));
-    const q = (sel) => recFig.querySelector(sel);
-    const drawPath = q('#rec-draw-path');
-    const typeDot = q('#rec-pulse-type');
-    const dot = q('#rec-pulse');
-    const badge = q('#rec-badge');
-    const userHl = q('#rec-user-hl');
-    const modelHl = q('#rec-model-hl');
-    const screen = q('#rec-screen');
-    const starBand = q('#rec-band-star');
-    const clipRect = q('#rec-pred-clip-rect');
-    const predText = q('#rec-pred-value');
+    const q = (sel) => svg.querySelector(sel);
+    const cards = Array.from(svg.querySelectorAll('.rec-card')).map((card) => ({
+      node: card,
+      x: Number(card.dataset.x),
+      y: Number(card.dataset.y),
+      slide: data(card, 'slide'),
+      route: data(card, 'route'),
+      hl: card.querySelector('.rec-card-hl'),
+      stars: Array.from(card.querySelectorAll('.rec-star'))
+    }));
+    const bands = Array.from(svg.querySelectorAll('.rec-band'));
+    const bars = Array.from(svg.querySelectorAll('.rec-bar'));
+    const typeHl = q('.rec-type-hl');
+    const typeDot = q('.rec-pulse-type');
+    const dot = q('.rec-pulse');
+    const badge = q('.anim-badge');
+    const userHl = q('.anim-user-hl');
+    const modelHl = q('.anim-model-hl');
+    const screen = q('.anim-screen');
+    const starBand = q('.rec-band-star');
+    const clipRect = q('.rec-pred-clip-rect');
+    const predText = q('.rec-pred-value');
 
     const INTRO = 1.8;
     const TURN = 3.4;
@@ -411,13 +444,13 @@
     const HOLD = 2.8;
     const RESET = 0.8;
     const DURATION = INTRO + N * TURN + HOLD + RESET;
-    const STAR_W = 88;
 
     const render = (T) => {
       const reset = ease(span(T, DURATION - RESET, DURATION));
       const keep = 1 - reset;
 
-      travel(typeDot, drawPath, span(T, 0.25, 1.45));
+      setOp(typeHl, span(T, 0.05, 0.3) * keep);
+      travel(typeDot, drawRoute, span(T, 0.25, 1.45));
       setOp(badge, span(T, 1.35, 1.65) * keep);
 
       let p = post[0];
@@ -430,27 +463,21 @@
       cards.forEach((card, i) => {
         const u = T - (INTRO + i * TURN);
         const a = ease(span(u, 0, 0.45));
-        card.setAttribute('transform', `translate(${(Number(card.dataset.cx) - 38 + (1 - a) * 22).toFixed(1)} 246)`);
-        setOp(card, span(u, 0, 0.45) * keep);
-        setOp(card.querySelector('.rec-card-hl'), span(u, 0, 0.3) * (1 - span(u, TURN - 0.5, TURN)));
-        card.querySelectorAll('.rec-star').forEach((st) => {
+        card.node.setAttribute('transform', `translate(${(card.x + (1 - a) * card.slide[0]).toFixed(1)} ${(card.y + (1 - a) * card.slide[1]).toFixed(1)})`);
+        setOp(card.node, span(u, 0, 0.45) * keep);
+        setOp(card.hl, span(u, 0, 0.3) * (1 - span(u, TURN - 0.5, TURN)));
+        card.stars.forEach((st) => {
           const j = Number(st.dataset.j);
           setOp(st, j < ratings[i] ? span(u, 0.6 + 0.13 * j, 0.7 + 0.13 * j) : 0);
         });
         setOp(bands[i], 0.95 * span(u, 0, 0.3) * (1 - span(u, 2.1, 2.5)));
         userGlow = Math.max(userGlow, bump(u, 0.45, 1.35));
-
         const du = span(u, 1.35, 1.95);
-        if (du > 0 && du < 1) {
-          const x0 = Number(card.dataset.cx);
-          dot.setAttribute('cx', mix(x0, 536, ease(du)).toFixed(1));
-          dot.setAttribute('cy', '300');
-          setOp(dot, Math.min(1, du * 10, (1 - du) * 10));
-        }
+        if (du > 0 && du < 1) travel(dot, card.route, du);
         modelGlow = Math.max(modelGlow, bump(u, 1.85, 2.6));
         starGlow = Math.max(starGlow, bump(u, 2.0, 3.0));
-        const e = ease(span(u, 2.0, 2.6));
         if (u >= 2.0) {
+          const e = ease(span(u, 2.0, 2.6));
           p = mixArr(post[i], post[i + 1], e);
           yhat = mix(pred[i], pred[i + 1], e);
         }
@@ -458,17 +485,16 @@
 
       p = mixArr(p, post[0], reset);
       yhat = mix(yhat, pred[0], reset);
-      setBars(bars, p, 350, 96);
-      clipRect.setAttribute('width', (yhat / 5 * STAR_W).toFixed(1));
+      setBars(bars, p, base, maxH);
+      clipRect.setAttribute('width', (yhat / 5 * starW).toFixed(1));
       predText.textContent = yhat.toFixed(1);
       setOp(userHl, userGlow);
       setOp(modelHl, modelGlow);
       setOp(screen, 0.55 * modelGlow);
       setOp(starBand, 0.95 * starGlow);
     };
-
-    runTimeline(recFig, render, DURATION);
-  }
+    runTimeline(svg, render, DURATION, DURATION - RESET - 0.4);
+  };
 
   /* ------------------------------------------------------------------------
    * User simulator: the source case is decomposed into storyboard segments,
@@ -476,34 +502,47 @@
    * segment plus private steering into a styled message. The steering tag is
    * stripped before the evaluated model replies; then its beliefs are polled.
    * ------------------------------------------------------------------------ */
-  const simFig = document.getElementById('sim-fig');
-  if (simFig) {
-    const stylePost = JSON.parse(simFig.dataset.style);
-    const labelPost = JSON.parse(simFig.dataset.label);
-    const q = (sel) => simFig.querySelector(sel);
-    const segs = Array.from(simFig.querySelectorAll('.sim-seg'));
-    const bubbles = Array.from(simFig.querySelectorAll('.sim-bubble'));
-    const styleBars = Array.from(simFig.querySelectorAll('.sim-bar-style'));
-    const labelBars = Array.from(simFig.querySelectorAll('.sim-bar-label'));
-    const stylePath = q('#sim-style-path');
-    const busPath = q('#sim-bus-path');
-    const styleDot = q('#sim-pulse-style');
-    const token = q('#sim-token');
-    const dot = q('#sim-pulse');
-    const cardHl = q('#sim-card-hl');
-    const chipsHl = q('#sim-chips-hl');
-    const badge = q('#sim-badge');
-    const userHl = q('#sim-user-hl');
-    const modelHl = q('#sim-model-hl');
-    const screen = q('#sim-screen');
-    const zhat = q('#sim-zhat');
-    const yhatLabel = Array.from(simFig.querySelectorAll('g.svg-tex')).find((g) => (g.dataset.math || '').startsWith('predicted label'));
-    const DOC_X = 580;
+  const initSimulator = (svg) => {
+    const stylePost = data(svg, 'style');
+    const labelPost = data(svg, 'label');
+    const base = Number(svg.dataset.barBase);
+    const maxH = Number(svg.dataset.barMax);
+    const styleRoute = data(svg, 'styleRoute');
+    const pollRoute = data(svg, 'poll');
+    const strip = data(svg, 'strip');
+    const q = (sel) => svg.querySelector(sel);
+    const segs = Array.from(svg.querySelectorAll('.sim-seg')).map((seg) => ({
+      node: seg,
+      from: data(seg, 'from'),
+      route: seg.dataset.route ? data(seg, 'route') : null,
+      hl: seg.querySelector('.sim-seg-hl')
+    }));
+    const routes = segs.filter((sg) => sg.route).map((sg) => sg.route);
+    const bubbles = Array.from(svg.querySelectorAll('.sim-bubble')).map((b) => ({
+      node: b,
+      turn: Number(b.dataset.turn),
+      user: b.dataset.side === 'user',
+      dx: Number(b.dataset.dx),
+      steer: b.querySelector('.sim-steer')
+    }));
+    const styleBars = Array.from(svg.querySelectorAll('.sim-bar-style'));
+    const labelBars = Array.from(svg.querySelectorAll('.sim-bar-label'));
+    const styleDot = q('.sim-pulse-style');
+    const token = q('.sim-token');
+    const dot = q('.sim-pulse');
+    const cardHl = q('.sim-card-hl');
+    const chipsHl = q('.sim-chips-hl');
+    const badge = q('.anim-badge');
+    const userHl = q('.anim-user-hl');
+    const modelHl = q('.anim-model-hl');
+    const screen = q('.anim-screen');
+    const zhat = q('.sim-zhat');
+    const yhat = q('.sim-yhat');
 
     const DECOMP = 2.0;
     const ASSIGN = 1.6;
     const TURN = 3.7;
-    const N = 3;
+    const N = routes.length;
     const HOLD = 2.8;
     const RESET = 0.8;
     const START = DECOMP + ASSIGN;
@@ -515,18 +554,17 @@
 
       segs.forEach((seg, i) => {
         const a = span(T, 0.3 + 0.24 * i, 0.75 + 0.24 * i);
-        const dx = (DOC_X - Number(seg.dataset.cx)) * (1 - ease(a));
-        seg.setAttribute('transform', `translate(${dx.toFixed(1)} 0)`);
-        setOp(seg, a * keep);
-        const hl = seg.querySelector('.sim-seg-hl');
-        if (hl) {
+        const f = 1 - ease(a);
+        seg.node.setAttribute('transform', `translate(${(seg.from[0] * f).toFixed(1)} ${(seg.from[1] * f).toFixed(1)})`);
+        setOp(seg.node, a * keep);
+        if (seg.hl) {
           const u = T - (START + i * TURN);
-          setOp(hl, i < N ? span(u, 0, 0.25) * (1 - span(u, 1.1, 1.5)) : 0);
+          setOp(seg.hl, i < N ? span(u, 0, 0.25) * (1 - span(u, 1.1, 1.5)) : 0);
         }
       });
 
       setOp(cardHl, span(T, DECOMP, DECOMP + 0.3) * keep);
-      travel(styleDot, stylePath, span(T, DECOMP + 0.3, DECOMP + 1.3));
+      travel(styleDot, styleRoute, span(T, DECOMP + 0.3, DECOMP + 1.3));
       setOp(badge, span(T, DECOMP + 1.2, DECOMP + 1.5) * keep);
 
       let sp = stylePost[0];
@@ -541,23 +579,18 @@
         const u = T - (START + k * TURN);
         const tu = span(u, 0.15, 1.05);
         if (tu > 0 && tu < 1) {
-          const pt = alongPath(busPath, tu);
-          token.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+          const [x, y] = along(routes[k], tu);
+          token.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
           setOp(token, Math.min(1, tu * 10, (1 - tu) * 10));
           tokenShown = true;
         }
         const su = span(u, 0.35, 1.05);
-        if (su > 0 && su < 1) travel(styleDot, stylePath, su);
+        if (su > 0 && su < 1) travel(styleDot, styleRoute, su);
         chipGlow = Math.max(chipGlow, bump(u, 0.2, 1.0));
         userGlow = Math.max(userGlow, bump(u, 0.95, 1.75));
         modelGlow = Math.max(modelGlow, bump(u, 2.0, 2.9));
-
         const du = span(u, 2.45, 2.85);
-        if (du > 0 && du < 1) {
-          dot.setAttribute('cx', mix(604, 664, ease(du)).toFixed(1));
-          dot.setAttribute('cy', '300');
-          setOp(dot, Math.min(1, du * 10, (1 - du) * 10));
-        }
+        if (du > 0 && du < 1) travel(dot, pollRoute, du);
         if (u >= 2.75) {
           const e = ease(span(u, 2.75, 3.3));
           sp = mixArr(stylePost[k], stylePost[k + 1], e);
@@ -567,38 +600,35 @@
       if (!tokenShown) setOp(token, 0);
 
       bubbles.forEach((b) => {
-        const k = Number(b.dataset.turn);
-        const u = T - (START + k * TURN);
-        if (b.dataset.side === 'user') {
-          const a = span(u, 1.05, 1.45);
-          b.setAttribute('transform', `translate(${((1 - ease(a)) * -14).toFixed(1)} 0)`);
-          setOp(b, a * keep);
-          const steer = b.querySelector('.sim-steer');
-          const strip = span(u, 1.7, 2.1);
-          steer.setAttribute('transform', `translate(${(8 * ease(strip)).toFixed(1)} ${(-5 * ease(strip)).toFixed(1)})`);
-          setOp(steer, span(u, 1.05, 1.3) * (1 - strip));
-        } else {
-          const a = span(u, 2.05, 2.45);
-          b.setAttribute('transform', `translate(${((1 - ease(a)) * 14).toFixed(1)} 0)`);
-          setOp(b, a * keep);
+        const u = T - (START + b.turn * TURN);
+        const a = b.user ? span(u, 1.05, 1.45) : span(u, 2.05, 2.45);
+        b.node.setAttribute('transform', `translate(${((1 - ease(a)) * b.dx).toFixed(1)} 0)`);
+        setOp(b.node, a * keep);
+        if (b.steer) {
+          const st = ease(span(u, 1.7, 2.1));
+          b.steer.setAttribute('transform', `translate(${(strip[0] * st).toFixed(1)} ${(strip[1] * st).toFixed(1)})`);
+          setOp(b.steer, span(u, 1.05, 1.3) * (1 - st));
         }
       });
 
       sp = mixArr(sp, stylePost[0], reset);
       lp = mixArr(lp, labelPost[0], reset);
-      setBars(styleBars, sp, 350, 96);
-      setBars(labelBars, lp, 350, 96);
+      setBars(styleBars, sp, base, maxH);
+      setBars(labelBars, lp, base, maxH);
       const polled = span(T - START, 2.75, 3.1) * keep;
       setOp(zhat, polled);
-      setOp(yhatLabel, polled);
+      setOp(yhat, polled);
       setOp(chipsHl, chipGlow);
       setOp(userHl, userGlow);
       setOp(modelHl, modelGlow);
       setOp(screen, 0.55 * modelGlow);
     };
+    runTimeline(svg, render, DURATION, DURATION - RESET - 0.4);
+  };
 
-    runTimeline(simFig, render, DURATION);
-  }
+  document.querySelectorAll('svg.bookbag-anim').forEach(initBookbag);
+  document.querySelectorAll('svg.rec-anim').forEach(initRecommender);
+  document.querySelectorAll('svg.sim-anim').forEach(initSimulator);
 
   /* If MathJax already completed startup before script.js ran, render SVG math now */
   if (window.MathJax?.startup?.promise) {
