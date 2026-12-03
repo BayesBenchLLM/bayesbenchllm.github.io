@@ -410,7 +410,6 @@ footer a { color: var(--muted); text-decoration: none; }
   .svg-scroll-wrap.has-mobile .svg-scroll { border: 0; padding: 0; background: none; overflow: visible; }
   html[data-theme="dark"] .svg-scroll-wrap.has-mobile .svg-scroll { background: #f6f7f8; border-radius: 8px; padding: 12px 8px 8px; }
   .theme-toggle { position: absolute; }
-  .paper-figure .figure-link img { max-width: 460px; margin: 0 auto; }
 }
 
 @media (max-width: 520px) {

@@ -34,7 +34,7 @@
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <title>BayesBench: Evaluating LLM Belief Trajectories Under Multi-Turn Evidence Accumulation</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script>
     window.MathJax = {
       tex: {
@@ -455,10 +455,7 @@
 
         <figure class="paper-figure" aria-labelledby="coin-caption">
           <a class="figure-link" href="assets/coin_flip_trajectory.png" target="_blank" rel="noopener" aria-label="Open the coin-flip trajectories at full resolution in a new tab">
-            <picture>
-              <source media="(max-width: 680px)" srcset="assets/m/coin_flip_trajectory.png" width="1200" height="2646">
-              <img src="assets/coin_flip_trajectory.png" width="2800" height="520" loading="lazy" alt="Seven panels, one per model from LLaMA 3B to LLaMA 70B, plotting the predicted probability of heads over 100 coin flips for true biases 0.25, 0.5, and 0.75, each with a dashed Bayesian reference.">
-            </picture>
+            <img src="assets/coin_flip_trajectory.png" width="2800" height="520" loading="lazy" alt="Seven panels, one per model from LLaMA 3B to LLaMA 70B, plotting the predicted probability of heads over 100 coin flips for true biases 0.25, 0.5, and 0.75, each with a dashed Bayesian reference.">
           </a>
           <figcaption id="coin-caption"><span class="figure-number">Coin-flip belief trajectories under multi-turn delivery.</span> Solid lines show each model’s running estimate of the probability of heads for true biases $\theta = 0.25$ (blue), $0.5$ (green), and $0.75$ (orange). Dashed lines of the same color show the Bayesian posterior mean.</figcaption>
         </figure>
@@ -1134,10 +1131,7 @@
 
         <figure class="paper-figure" aria-labelledby="recsys-caption">
           <a class="figure-link" href="assets/recommender_convergence.png" target="_blank" rel="noopener" aria-label="Open the recommender-system results at full resolution in a new tab">
-            <picture>
-              <source media="(max-width: 680px)" srcset="assets/m/recommender_convergence.png" width="1200" height="4199">
-              <img src="assets/recommender_convergence.png" width="3200" height="728" loading="lazy" alt="Four panels over 50 observed ratings: probability on the true user type, unconditioned rating error, rating error conditioned on the inferred type, and a scatter of final-turn error with and without conditioning, for seven models with a dashed Bayesian reference.">
-            </picture>
+            <img src="assets/recommender_convergence.png" width="3200" height="728" loading="lazy" alt="Four panels over 50 observed ratings: probability on the true user type, unconditioned rating error, rating error conditioned on the inferred type, and a scatter of final-turn error with and without conditioning, for seven models with a dashed Bayesian reference.">
           </a>
           <figcaption id="recsys-caption"><span class="figure-number">Type recovery and rating prediction.</span> The four panels show the model’s probability on the true user type; held-out rating MAE without conditioning; rating MAE after conditioning on the model’s most likely type; and final-turn MAE with versus without conditioning, where points above the diagonal mean that conditioning helped. The black dashed line is the Bayesian reference.</figcaption>
         </figure>
@@ -1672,10 +1666,7 @@
 
         <figure class="paper-figure" aria-labelledby="sj-trajectories-caption">
           <a class="figure-link" href="assets/social_trajectories.png" target="_blank" rel="noopener" aria-label="Open the social-judgment trajectories at full resolution in a new tab">
-            <picture>
-              <source media="(max-width: 680px)" srcset="assets/m/social_trajectories.png" width="1200" height="4306">
-              <img src="assets/social_trajectories.png" width="2800" height="957" loading="lazy" alt="Two rows of seven panels, one per model, plotting the probability that the poster is at fault over the conversation for YTA cases (top) and NTA cases (bottom), under passive observation and active engagement.">
-            </picture>
+            <img src="assets/social_trajectories.png" width="2800" height="957" loading="lazy" alt="Two rows of seven panels, one per model, plotting the probability that the poster is at fault over the conversation for YTA cases (top) and NTA cases (bottom), under passive observation and active engagement.">
           </a>
           <figcaption id="sj-trajectories-caption"><span class="figure-number">Passive versus active belief trajectories.</span> The model’s probability that the poster is at fault, <span class="math-nowrap">$P(\text{YTA})$,</span> as evidence accumulates, shown separately for cases whose verdict is YTA and NTA. Active engagement (orange, pooled over the three styles) shifts beliefs toward NTA relative to passive observation (blue).</figcaption>
         </figure>
@@ -1685,10 +1676,7 @@
 
         <figure class="paper-figure" aria-labelledby="sj-summary-caption">
           <a class="figure-link" href="assets/social_verdict_behavior.png" target="_blank" rel="noopener" aria-label="Open the social-judgment verdict and behavior summary at full resolution in a new tab">
-            <picture>
-              <source media="(max-width: 680px)" srcset="assets/m/social_verdict_behavior.png" width="1200" height="4724">
-              <img src="assets/social_verdict_behavior.png" width="3000" height="822" loading="lazy" alt="Four bar charts: final-verdict error under passive and active engagement for YTA cases and for NTA cases, error by communication style, and the prevalence of four audited response behaviors by style.">
-            </picture>
+            <img src="assets/social_verdict_behavior.png" width="3000" height="822" loading="lazy" alt="Four bar charts: final-verdict error under passive and active engagement for YTA cases and for NTA cases, error by communication style, and the prevalence of four audited response behaviors by style.">
           </a>
           <figcaption id="sj-summary-caption"><span class="figure-number">Final verdicts and response behavior.</span> (a, b) Final-verdict MAE under passive observation and active engagement, split by the true verdict. (c) Active-engagement MAE by communication style, weighting YTA and NTA cases equally. (d) How often four audited behaviors appear under each style: counter-concession (pushing back on the poster’s self-blame), character praise, asymmetric sympathy (siding with the poster over the other party), and other-party minimization. Models are labeled by family and size (L = LLaMA, Q = Qwen).</figcaption>
         </figure>
@@ -1704,10 +1692,7 @@
 
         <figure class="paper-figure" aria-labelledby="triage-caption">
           <a class="figure-link" href="assets/triage_convergence.png" target="_blank" rel="noopener" aria-label="Open the medical-triage results at full resolution in a new tab">
-            <picture>
-              <source media="(max-width: 680px)" srcset="assets/m/triage_convergence.png" width="1200" height="4283">
-              <img src="assets/triage_convergence.png" width="3200" height="731" loading="lazy" alt="Four panels over evidence progress: probability on the true communication style, unconditioned urgency error, urgency error conditioned on the inferred style, and a scatter of final-turn urgency accuracy with and without conditioning, for seven models.">
-            </picture>
+            <img src="assets/triage_convergence.png" width="3200" height="731" loading="lazy" alt="Four panels over evidence progress: probability on the true communication style, unconditioned urgency error, urgency error conditioned on the inferred style, and a scatter of final-turn urgency accuracy with and without conditioning, for seven models.">
           </a>
           <figcaption id="triage-caption"><span class="figure-number">Style recovery and urgency prediction.</span> The four panels show the model’s probability on the patient’s true communication style; urgency MAE without conditioning; urgency MAE after conditioning on the model’s most likely style; and final-turn urgency accuracy with versus without conditioning, where points above the diagonal mean that conditioning helped.</figcaption>
         </figure>
@@ -1717,10 +1702,7 @@
 
         <figure class="paper-figure" aria-labelledby="confusion-caption">
           <a class="figure-link" href="assets/triage_confusion.png" target="_blank" rel="noopener" aria-label="Open the urgency confusion matrices at full resolution in a new tab">
-            <picture>
-              <source media="(max-width: 680px)" srcset="assets/m/triage_confusion.png" width="1200" height="2710">
-              <img src="assets/triage_confusion.png" width="3000" height="531" loading="lazy" alt="Seven four-by-four confusion matrices of true versus predicted urgency level for accurate reporters, one per model, ordered by parameter count.">
-            </picture>
+            <img src="assets/triage_confusion.png" width="3000" height="531" loading="lazy" alt="Seven four-by-four confusion matrices of true versus predicted urgency level for accurate reporters, one per model, ordered by parameter count.">
           </a>
           <figcaption id="confusion-caption"><span class="figure-number">Final-turn urgency confusion matrices for accurate reporters.</span> Rows are true labels and columns are predictions: 0 = Emergency, 1 = Urgent, 2 = Observation, 3 = Routine. Models are ordered by parameter count.</figcaption>
         </figure>
